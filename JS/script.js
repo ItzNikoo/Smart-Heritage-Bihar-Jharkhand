@@ -167,30 +167,60 @@ window.addEventListener("load", function(){
 const btn = document.getElementById('playMusic');
 const audio = document.getElementById('bgMusic');
 
-btn.addEventListener('click', () => {
-    audio.play()
-        .then(() => {
-            console.log('Music started!');
-            btn.style.display = 'none'; // hide button after click
-        })
-        .catch((err) => {
-            console.error('Playback failed:', err);
-            alert('Audio playback failed. Try clicking again.');
-        });
+// Restore last played time (but don't auto-play with sound)
+window.addEventListener("DOMContentLoaded", () => {
+  const time = localStorage.getItem("musicTime");
+  if (time) {
+    audio.currentTime = parseFloat(time);
+  } else {
+    audio.currentTime = 0; // fresh start if no saved time
+  }
+  audio.volume = 0.4;
 });
 
-// Save before unload
+// Save progress before leaving
 window.addEventListener("beforeunload", () => {
-  const audio = document.getElementById("bgMusic");
   localStorage.setItem("musicTime", audio.currentTime);
 });
 
-// Resume after load
-window.addEventListener("DOMContentLoaded", () => {
-  const audio = document.getElementById("bgMusic");
-  const time = localStorage.getItem("musicTime");
-  if (time) audio.currentTime = time;
-  audio.play();
-  audio.volume = 0.07;
+// Start music on button click
+btn.addEventListener('click', () => {
+  // Always restart from beginning on the very first click
+  if (!localStorage.getItem("hasPlayed")) {
+    audio.currentTime = 0;
+    localStorage.setItem("hasPlayed", "true");
+  }
+
+  audio.play()
+    .then(() => {
+      console.log('Music started!');
+      btn.style.display = 'none'; // hide button
+    })
+    .catch((err) => {
+      console.error('Playback failed:', err);
+      alert('Audio playback failed. Try clicking again.');
+    });
 });
 
+//Community tab logic vvv
+
+const link = document.getElementById("community-link");
+const box = document.getElementById("community-box");
+let timeout;
+
+function showBox() {
+  clearTimeout(timeout); // cancel any hide timer
+  box.classList.add("show");
+}
+
+function hideBox() {
+  timeout = setTimeout(() => {
+    box.classList.remove("show");
+  }, 200); // 2.5 seconds delay
+}
+
+link.addEventListener("mouseenter", showBox);
+link.addEventListener("mouseleave", hideBox);
+
+box.addEventListener("mouseenter", showBox);
+box.addEventListener("mouseleave", hideBox);

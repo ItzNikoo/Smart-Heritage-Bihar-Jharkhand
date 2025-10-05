@@ -113,10 +113,33 @@ if (savedTime) {
     audio.currentTime = parseFloat(savedTime);
 }
 audio.play().catch(()=>{});
-audio.volume = 0.1;
+audio.volume = 0.4;
 });
 
 // Save time before leaving page
 window.addEventListener("beforeunload", () => {
 localStorage.setItem("musicTime", audio.currentTime);
 });
+
+//Community tab logic vvv
+
+const link = document.getElementById("community-link");
+const box = document.getElementById("community-box");
+let timeout;
+
+function showBox() {
+  clearTimeout(timeout); // cancel any hide timer
+  box.classList.add("show");
+}
+
+function hideBox() {
+  timeout = setTimeout(() => {
+    box.classList.remove("show");
+  }, 200); // 2.5 seconds delay
+}
+
+link.addEventListener("mouseenter", showBox);
+link.addEventListener("mouseleave", hideBox);
+
+box.addEventListener("mouseenter", showBox);
+box.addEventListener("mouseleave", hideBox);

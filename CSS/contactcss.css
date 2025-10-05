@@ -54,13 +54,13 @@ header .nav {
 
 /* Nav-panel css */
 
-header .nav .nav-panel a{
+header .nav .nav-a{
     position: relative;
-    color: rgb(0, 0, 0);
-    font-size: 1.1em;
+    color: white;
+    font-size: 1.05em;
     font-weight: 500;
     text-decoration: none;
-    margin-left: 50px;
+    margin-left: 40px;
     transition: 0.3s ease;
 }
 
@@ -326,7 +326,7 @@ header .nav .nav-panel a:hover:before{
     z-index: 10000;
     position: fixed;
     top: 0;
-    height: 750px;
+    height: 100%;
     width: 100%;
     background: rgba(0, 0, 0, 0.5);
     transform: scale(1);

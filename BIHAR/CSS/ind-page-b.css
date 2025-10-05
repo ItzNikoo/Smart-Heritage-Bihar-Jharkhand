@@ -49,6 +49,7 @@ header .expo {
     font-weight: 450;
     text-decoration: none;
     font-family: Calibri-Body;
+    transition: all 0.3s ease;
 }
 
 header .nav {
@@ -57,24 +58,98 @@ header .nav {
 
 /* Nav-panel css */
 
-header .nav .nav-panel a{
+header .nav .nav-a{
     position: relative;
     color: rgb(0, 0, 0);
     font-size: 1.1em;
     font-weight: 500;
     text-decoration: none;
     margin-left: 50px;
-    transition: 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 .expo:hover {
     transform: scale(1.2);
-    transition: ease-out 0.3s;
+    transition: all 0.3s ease;
+}
+
+.nav-items ion-icon {
+    position: relative;
+    font-size: 30px;
+    top: 10px;
+    right: 7px;
+}
+
+.nav-items :nth-child(4) {
+    color: red;
+}
+
+.nav-items :nth-child(3) {
+    color: rgb(34, 0, 255);
+}
+
+#Linkdin {
+    color: indigo;
+}
+
+.nav-items h3 {
+    position: relative;
+    left: 40px;
+    top: -14px;
+    margin-bottom: -3px;
+    width: 300px;
+}
+
+.nav-items h3:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Community box is here vvvvvvv */
+
+.nav-items {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-items a {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  font-size: 1.05em;
+  margin-left: 40px;
+  position: relative;
+}
+
+.hover-box {
+  position: absolute;
+  top: 200%;
+  margin-top: 10px;
+  right: -15px;
+  width: 300px;
+  height: 440px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 999;
+  overflow-y: none;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+.hover-box.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 /* Animation of line below the nav-items */
 
-header .nav .nav-panel a:before{
+header .nav .nav-a:before{
     content: '';
     position: absolute;
     background: rgb(0, 0, 0);
@@ -85,7 +160,7 @@ header .nav .nav-panel a:before{
     transition: 0.4s ease;
 }
 
-header .nav .nav-panel a:hover:before{
+header .nav .nav-a:hover:before{
     width: 100%;
 }
 
@@ -170,8 +245,7 @@ header .nav .nav-panel a:hover:before{
 }
 .tab.active {
   color: rgb(255, 255, 255);
-  background: #000000;
-  border: 2px solid #0000007f;
+  background: linear-gradient(300deg, #f8a86e, #DC2626);
   border-bottom: none;
   font-weight: bold;
 }
@@ -355,7 +429,7 @@ header .nav .nav-panel a:hover:before{
 .part a {
   text-decoration: none;
   color: white;
-  background: black;
+  background: linear-gradient(135deg, #f8a86e, #DC2626);
   padding: 10px;
   border-radius: 7px;
   position: relative;
@@ -365,7 +439,7 @@ header .nav .nav-panel a:hover:before{
 
 .part a:hover {
   color: black;
-  background: grey;
+  background: linear-gradient(300deg, #f8a86e, #DC2626);
 }
 
 .part ion-icon {
@@ -377,7 +451,7 @@ header .nav .nav-panel a:hover:before{
 
 #hotel a {
   text-decoration: none;
-  background: black;
+  background: linear-gradient(135deg, #f8a86e, #DC2626);
   color: white;
   padding: 15px 160px;
   border-radius: 10px;
@@ -386,7 +460,7 @@ header .nav .nav-panel a:hover:before{
 
 #hotel a:hover {
   color: black;
-  background: grey;
+  background: linear-gradient(300deg, #f8a86e, #DC2626);
 }
 
 .hotel-1 h3 {

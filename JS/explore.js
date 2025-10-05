@@ -171,88 +171,6 @@ function openDetails(page) {
     window.location.href = `${page}?query=${encodeURIComponent(query)}`; // redirect with query
 }
 
-//chat-box
-
-// Toggle chatbox
-document.getElementById("chat-icon").onclick = () => {
-  const box = document.getElementById("chat-box");
-  const messages = document.getElementById("chat-messages");
-  const currentDisplay = window.getComputedStyle(box).display;
-
-  if (currentDisplay === "none") {
-    box.style.display = "flex";
-
-    // Add greeting only if no messages exist yet
-    if (!messages.dataset.greeted) {
-      messages.innerHTML += `
-        <div class="ai-msg"><b>Nikhil:</b> How can I assist you today?</div>
-      `;
-      messages.dataset.greeted = "true"; // mark as greeted
-    }
-  } else {
-    box.style.display = "none";
-  }
-};
-
-
-// Close chat
-document.getElementById("chat-close").onclick = () => {
-  document.getElementById("chat-box").style.display = "none";
-};
-
-// Send message
-document.getElementById("send-btn").onclick = async () => {
-  const input = document.getElementById("chat-input");
-  const msg = input.value.trim();
-  if (!msg) return;
-
-  const messages = document.getElementById("chat-messages");
-
-  // Show user message
-  messages.innerHTML += `<div class="user-msg"><b>You:</b> ${msg}</div>`;
-
-  // Add animated typing indicator
-  const typingId = "typing-" + Date.now();
-  messages.innerHTML += `
-    <div class="ai-msg" id="${typingId}">
-      <b>Nikhil:</b> <span class="typing-dots"><span></span><span></span><span></span></span>
-    </div>`;
-  messages.scrollTop = messages.scrollHeight;
-
-  try {
-    const response = await fetch("http://localhost:3000/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query: msg, context: "jharkhand" })
-    });
-    const data = await response.json();
-
-    const typingEl = document.getElementById(typingId);
-    if (typingEl) {
-      typingEl.outerHTML = `
-        <div class="ai-msg"><b>Nikhil:</b> ${marked.parse(data.reply)}</div>`;
-    }
-  } catch (err) {
-    const typingEl = document.getElementById(typingId);
-    if (typingEl) typingEl.outerHTML =
-      `<div class="error-msg"><b>Error:</b> Could not connect to server.</div>`;
-  }
-
-  // Reset input
-  input.value = "";
-
-  // Auto-scroll
-  messages.scrollTop = messages.scrollHeight;
-};
-
-// Enter to send
-document.getElementById("chat-input").addEventListener("keypress", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) {
-    e.preventDefault();
-    document.getElementById("send-btn").click();
-  }
-});
-
 // Save before unload
 window.addEventListener("beforeunload", () => {
   const audio = document.getElementById("bgMusic");
@@ -265,5 +183,213 @@ window.addEventListener("DOMContentLoaded", () => {
   const time = localStorage.getItem("musicTime");
   if (time) audio.currentTime = time;
   audio.play();
-  audio.volume = 0.1;
+  audio.volume = 0.4;
 });
+
+// ai part ----------------------------------------------------------------------
+
+// AI AGENT --------------------------------------------------------------------------------------------------
+
+// Wait for the DOM to be fully loaded
+document.addEventListener("DOMContentLoaded", () => {
+    
+    // Check if the Markdown parser is available (assuming it's loaded in explore.html)
+    const isMarkedAvailable = typeof marked !== 'undefined';
+    if (!isMarkedAvailable) {
+        console.warn("Markdown parser 'marked' not found. Please ensure <script src=\"https://cdn.jsdelivr.net/npm/marked@4.2.12/marked.min.js\"></script> is in your HTML.");
+    }
+
+    // --- 1. Cache all DOM elements once ---
+    const chatIcon = document.getElementById("chat-icon");
+    const chatBox = document.getElementById("chat-box");
+    const chatClose = document.getElementById("chat-close");
+    const chatMessages = document.getElementById("chat-messages");
+    const sendBtn = document.getElementById("send-btn");
+    const chatInput = document.getElementById("chat-input");
+
+    // --- NEW: Welcome + FAQ section ---
+    const welcomePage = document.createElement("div");
+    welcomePage.id = "welcome-page";
+    welcomePage.innerHTML = `
+        <h2><span>WELCOME</span> <br> to our Website!</h2>
+        <p>Ask me about Jharkhand's culture, <br> hotels, food, or travel tips.</p>
+        <ul class="faqs">
+            <li class="faq-item"> Best hotels in Ranchi?</li>
+            <li class="faq-item"> Famous foods of Jharkhand?</li>
+            <li class="faq-item"> How to reach Ranchi?</li>
+            <li class="faq-item"> Cultural festivals of Jharkhand?</li>
+            <li class="faq-item"> Plan me a trip of 7 days in Jharkhand</li>
+        </ul>
+    `;
+    chatMessages.appendChild(welcomePage);
+
+    // --- Helper function to create and append messages safely ---
+    const addMessage = (sender, messageContent, type) => {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = type;
+
+        const contentContainer = document.createElement('div');
+        contentContainer.style.display = 'inline';
+        
+        const senderBold = document.createElement('b');
+        senderBold.textContent = `${sender}: `;
+        contentContainer.appendChild(senderBold);
+
+        if (type === 'ai-msg') {
+            contentContainer.innerHTML += messageContent; 
+        } else {
+            contentContainer.append(messageContent);
+        }
+        
+        msgDiv.appendChild(contentContainer);
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return msgDiv;
+    };
+
+    // --- Function to simulate typing effect character-by-character ---
+    const typeMessage = (targetDiv, rawText, speed = 15) => {
+        return new Promise(resolve => {
+            const senderHtml = '<b>Nikhil: </b>';
+            targetDiv.innerHTML = senderHtml;
+
+            let charIndex = 0;
+            const contentSpan = document.createElement('span');
+            contentSpan.style.whiteSpace = 'pre-wrap';
+            const cursorSpan = document.createElement('span');
+            cursorSpan.textContent = '|';
+            
+            targetDiv.appendChild(contentSpan);
+            targetDiv.appendChild(cursorSpan);
+            
+            const interval = setInterval(() => {
+                if (charIndex < rawText.length) {
+                    const char = rawText[charIndex];
+                    const controlChars = ['*', '_', '#', '`', '[', ']', '(', ')', '>', '-', '=', '+', '|', '!', '~'];
+
+                    if (!controlChars.includes(char)) {
+                        contentSpan.textContent += char;
+                    } 
+                    charIndex++;
+                } else {
+                    clearInterval(interval);
+                    cursorSpan.remove();
+                    resolve();
+                }
+            }, speed);
+        });
+    };
+
+    // --- Event Listeners ---
+    chatIcon.onclick = () => {
+        const isHidden = window.getComputedStyle(chatBox).display === "none";
+        chatBox.style.display = isHidden ? "flex" : "none";
+    };
+
+    chatClose.onclick = () => {
+        chatBox.style.display = "none";
+    };
+
+    const handleSendMessage = async (customMessage = null) => {
+        const messageText = customMessage || chatInput.value.trim();
+        if (!messageText) return;
+
+        // --- Remove welcome page once user sends first message ---
+        if (welcomePage && welcomePage.parentNode) {
+            welcomePage.remove();
+        }
+
+        chatInput.disabled = true;
+        sendBtn.disabled = true;
+
+        addMessage("You", messageText, "user-msg");
+        chatInput.value = "";
+
+        const typingMsgDiv = document.createElement('div');
+        typingMsgDiv.className = 'ai-msg';
+        typingMsgDiv.innerHTML = `<b>Nikhil:</b> <span class="typing-dots"><span></span><span></span><span></span></span>`;
+        chatMessages.appendChild(typingMsgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        try {
+            const response = await fetch("http://127.0.0.1:3000/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    promptKey: "jharkhand",
+                    customMessage: messageText
+                }),
+            });
+
+            if (!response.ok) {
+                const errorBody = await response.json().catch(() => ({ error: 'Unknown server error' }));
+                const errorMessage = errorBody.detail || errorBody.error || `HTTP error! Status: ${response.status}`;
+                throw new Error(errorMessage);
+            }
+
+            const data = await response.json();
+            const rawResponseText = data.reply;
+            
+            await typeMessage(typingMsgDiv, rawResponseText);
+            
+            let finalHtmlContent = rawResponseText;
+            if (isMarkedAvailable && rawResponseText) {
+                finalHtmlContent = marked.parse(rawResponseText);
+            }
+
+            typingMsgDiv.innerHTML = `<b>Nikhil:</b> ${finalHtmlContent}`; 
+            
+        } catch (err) {
+            typingMsgDiv.className = 'error-msg';
+            typingMsgDiv.textContent = `Error: ${err.message || 'Could not connect to the server.'}`;
+            console.error("Fetch error:", err);
+        } finally {
+            chatInput.disabled = false;
+            sendBtn.disabled = false;
+            chatInput.focus();
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    };
+
+    sendBtn.onclick = () => handleSendMessage();
+
+    chatInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            if (!chatInput.disabled) {
+                handleSendMessage();
+            }
+        }
+    });
+
+    // --- Make FAQs clickable ---
+    welcomePage.querySelectorAll(".faq-item").forEach(faq => {
+        faq.style.cursor = "pointer";
+        faq.onclick = () => {
+            handleSendMessage(faq.textContent.trim());
+        };
+    });
+});
+
+//Community tab logic vvv
+
+const link = document.getElementById("community-link");
+const box = document.getElementById("community-box");
+let timeout;
+
+function showBox() {
+  clearTimeout(timeout); // cancel any hide timer
+  box.classList.add("show");
+}
+
+function hideBox() {
+  timeout = setTimeout(() => {
+    box.classList.remove("show");
+  }, 200); // 2.5 seconds delay
+}
+
+link.addEventListener("mouseenter", showBox);
+link.addEventListener("mouseleave", hideBox);
+
+box.addEventListener("mouseenter", showBox);
+box.addEventListener("mouseleave", hideBox);

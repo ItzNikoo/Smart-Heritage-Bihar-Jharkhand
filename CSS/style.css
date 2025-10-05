@@ -19,7 +19,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 40px;
+    padding: 12px 25px;
     transition: 0.5s ease;
 }
 
@@ -41,7 +41,7 @@ header {
     top: 0;
     left: 0;
     bottom: 0;
-    height: 728px;
+    height: 100%;
     width: 100%;
     /* filter: blur(5px); */
     background: rgba(109, 128, 127, 0.801);
@@ -61,24 +61,26 @@ header {
 
 header .expo {
     color: rgb(255, 255, 255);
-    font-size: 1.7em;
+    font-size: 1.9em;
     font-weight: 500;
     text-decoration: none;
     font-family: Calibri-Body;
+    transition: all 0.3s ease;
 }
 header .nav {
     position: relative;
+    z-index: 999;
 }
 
 /* Nav-panel css */
 
-header .nav .nav-panel a{
+header .nav .nav-a{
     position: relative;
     color: white;
-    font-size: 1.1em;
+    font-size: 1.05em;
     font-weight: 500;
     text-decoration: none;
-    margin-left: 50px;
+    margin-left: 40px;
     transition: 0.3s ease;
 }
 
@@ -101,10 +103,82 @@ header .nav .nav-panel a{
     background: white;
 }
 
+.nav-items ion-icon {
+    position: relative;
+    font-size: 30px;
+    top: 10px;
+    right: 7px;
+}
 
-/* Animation of line below the nav-items */
+.nav-items :nth-child(4) {
+    color: red;
+}
 
-header .nav .nav-panel a:before{
+.nav-items :nth-child(3) {
+    color: rgb(34, 0, 255);
+}
+
+#Linkdin {
+    color: indigo;
+}
+
+.nav-items h3 {
+    position: relative;
+    left: 40px;
+    top: 15px;
+    margin-bottom: 10px;
+    width: 300px;
+}
+
+.nav-items h3:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Community box is here vvvvvvv */
+
+.nav-items {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-items a {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  font-size: 1.05em;
+  margin-left: 40px;
+  position: relative;
+}
+
+.hover-box {
+  position: absolute;
+  top: 200%;
+  margin-top: 10px;
+  right: -15px;
+  width: 300px;
+  height: 440px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 999;
+  overflow-y: none;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+.hover-box.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+/* Animation of line below the nav-items is here */
+
+header .nav .nav-a:before{
     content: '';
     position: absolute;
     background: white;
@@ -115,8 +189,9 @@ header .nav .nav-panel a:before{
     transition: 0.4s ease;
 }
 
-header .nav .nav-panel a:hover:before{
+header .nav .nav-a:hover:before{
     width: 100%;
+    display: block;
 }
 
 /*typewriter animation is from here vvvvv*/
@@ -154,7 +229,7 @@ header .nav .nav-panel a:hover:before{
 /* Main content CSS */
 
 .body-content{
-    z-index: 999;
+    z-index: 888;
     width: 88%;
     position: absolute;
     top: 22%;
@@ -170,18 +245,16 @@ header .nav .nav-panel a:hover:before{
 
 .body-content h2{
     font-size: 30px;
+    color: #b8b8b8;
     /* font-family: "Shadows Into Light Two", cursive; */
-}
-
-.enli-fore{
-    font-size: 30px;
-    font-family: "Shadows Into Light Two", cursive;
 }
 
 .body-content p{
     margin: 20px auto;
     font-weight: 100;
     white-space: 50;
+    color: #bfeeff;
+    font-size: 18px;
     /* font-family: "Shadows Into Light Two", cursive; */
 }
 
@@ -519,7 +592,7 @@ header .nav .nav-panel a:hover:before{
     z-index: 10000;
     position: fixed;
     top: 0;
-    height: 750px;
+    height: 100%;
     width: 100%;
     background: rgba(0, 0, 0, 0.5);
     transform: scale(1);
@@ -684,13 +757,13 @@ header .nav .nav-panel a:hover:before{
     padding-top: 10px;
     padding-left: 10px;
     padding-right: 10px;
-    font-size: 40px;
+    font-size: 30px;
     z-index: 999;
     cursor: pointer;
     background: transparent;
     backdrop-filter: blur(10px);
-    bottom: 35px;
-    left: 35px;
+    bottom: 30px;
+    right: 25px;
 }
 
 #playMusic:hover {

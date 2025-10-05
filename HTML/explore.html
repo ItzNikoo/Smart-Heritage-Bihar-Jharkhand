@@ -28,10 +28,34 @@
             <a href="https://cbseit.in/cbse/2024/skillexpo/index" class="expo">Smart Heritage Explorer</a>
             <div class="nav">
                 <div class="nav-panel">
-                        <a href="/HTML/index.html">Home</a>
-                        <a href="/HTML/combined.html">Explore</a>
-                        <a href="/HTML/contact.html">Contact</a>
+                <a class="nav-a" href="/HTML/index.html">Home</a>
+                <a class="nav-a" href="/HTML/combined.html">Explore</a>
+                <a class="nav-a" href="https://www.irctctourism.com/" target="_blank">Bookings</a>
+                <a class="nav-a" href="https://www.dpsgaya.com/about-us.php#:~:text=Delhi%20Public%20School%20Gaya%20is,%2C%20Jurists%2C%20Engineers%20and%20Administrators." target="_blank">About Us</a>
+                <span class="nav-items">
+                <a class="nav-a" href="#" id="community-link">Community</a>
+                <div class="hover-box" id="community-box">
+                    <a href="https://www.dpsgaya.com/" target="_blank">
+                        <h3><ion-icon name="earth" color:></ion-icon>Website</h3>
+                    </a>
+                    <a href="mailto:info@dpsgaya.com">
+                        <h3><ion-icon name="mail"></ion-icon>info@dpsgaya.com</h3>
+                    </a>
+                    <a href="https://www.facebook.com/delhiPublicSchoolGaya/" target="_blank">
+                        <h3><ion-icon name="logo-facebook"></ion-icon>Facebook</h3>
+                    </a>
+                    <a href="https://www.youtube.com/@dps_gaya" target="_blank">
+                        <h3><ion-icon name="logo-youtube"></ion-icon>Youtube</h3>
+                    </a>
+                    <a href="tel:+918521092596">
+                        <h3><ion-icon name="call"></ion-icon>+91 8521092596</h3>
+                    </a>
+                    <a href="https://in.linkedin.com/company/delhi-public-school-gaya" target="_blank">
+                        <h3 id="Linkdin"><ion-icon name="logo-linkedin"></ion-icon>LinkedIn</h3>
+                    </a>
                 </div>
+                </span>
+            </div>
             </div>
         </header>
         <section>
@@ -52,28 +76,28 @@
             <div class="cards-topplaces">
                 <div class="card">
                     <h3>WATERFALLS</h3>
-                    <img src="/GRAPHICS/hundru-falls-ranchi.webp" alt="#">
+                    <a href="#" onclick="filterPlaces('waterfalls'); return false;"><img src="/GRAPHICS/hundru-falls-ranchi.webp" alt="#"></a>
                         <div class="btn-place">
                             <a href="#" onclick="filterPlaces('waterfalls'); return false;">Explore Now</a>
                         </div>
                 </div>
                 <div class="card">
                     <h3>MOUNTAINS</h3>
-                    <img src="/GRAPHICS/neatrhalt-moutain.webp" alt="#">
+                    <a href="#" onclick="filterPlaces('mountains')" ><img src="/GRAPHICS/neatrhalt-moutain.webp" alt="#"></a>
                         <div class="btn-place">
                             <a href="#" onclick="filterPlaces('mountains')" >Explore Now</a>
                         </div>
                 </div>
                 <div class="card">
                     <h3>PARKS</h3>
-                    <img src="/GRAPHICS/beltapark-elephants.webp" alt="#">
+                    <a href="#" onclick="filterPlaces('parks')" ><img src="/GRAPHICS/beltapark-elephants.webp" alt="#"></a>
                         <div class="btn-place">
                             <a href="#" onclick="filterPlaces('parks')" >Explore Now</a>
                         </div>
                 </div>
                 <div class="card">
                     <h3>TEMPLES</h3>
-                    <img src="/GRAPHICS/deonagar-baidyanath.webp" alt="">
+                    <a href="#" onclick="filterPlaces('temples')" ><img src="/GRAPHICS/deonagar-baidyanath.webp" alt=""></a>
                         <div class="btn-place">
                             <a href="#" onclick="filterPlaces('temples')" >Explore Now</a>
                         </div>
@@ -119,7 +143,7 @@
                     </div>
                     <a class="det-btn" href="javascript:void(0)" onclick="openDetails('ind-page-1.html')">View Details</a>
                     <p class="location-rating">
-                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> <a class="loc-link" href="https://www.google.com/maps/place/Hundru+Waterfall/@23.4508385,85.6564988,15z/data=!4m10!1m2!2m1!1shundru+falls!3m6!1s0x39f456c300dfb2f7:0xed0cd32b2cdb8da3!8m2!3d23.4497246!4d85.6666868!15sCgxodW5kcnUgZmFsbHNaDiIMaHVuZHJ1IGZhbGxzkgESdG91cmlzdF9hdHRyYWN0aW9uqgE0EAEyHhABIhprJjhiwohrTOfZw1F4lNflSUCwnexmuZLAtDIQEAIiDGh1bmRydSBmYWxsc-ABAA!16s%2Fm%2F0bs8n5b?entry=ttu&g_ep=EgoyMDI1MDkyMS4wIKXMDSoASAFQAw%3D%3D">Location: Near Ranchi</a></span>
+                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon>Location: Near Ranchi</span>
                         <span class="rate">5.0</span>
                         <span class="icon-rating">
                             <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
@@ -131,7 +155,7 @@
 
             <!-- 2. Dassam Falls -->
             <div class="result-card-waterfalls">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-2.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-2.html';" src="/GRAPHICS/2.1.webp" alt="Dassam Falls, Ranchi">
                     <h2>Dassam Falls</h2>
                     <p class="description">A 44-meter waterfall on the Kanchi River, famous for scenic views and photography.</p>
@@ -144,7 +168,7 @@
                     </div>
                     <a class="det-btn" href="javascript:void(0)" onclick="openDetails('ind-page-2.html')">View Details</a>
                     <p class="location-rating">
-                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> <a href="https://www.google.com/maps/place/Dassam+Falls/@23.1435476,85.4641121,17z/data=!4m10!1m2!2m1!1sdassam+falls!3m6!1s0x39f5056e67b9e4a3:0x25570e4d2a5836ee!8m2!3d23.1462515!4d85.4672203!15sCgxkYXNzYW0gZmFsbHNaDiIMZGFzc2FtIGZhbGxzkgESdG91cmlzdF9hdHRyYWN0aW9uqgE0EAEyHhABIhp2RgUnho9w0rSQvyn_4L4XO_6FGUM4HDUuyjIQEAIiDGRhc3NhbSBmYWxsc-ABAA!16s%2Fm%2F0bmcq4x?entry=ttu&g_ep=EgoyMDI1MDkyMS4wIKXMDSoASAFQAw%3D%3D">Location: Ranchi</a></span>
+                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon>Location: Ranchi</span>
                         <span class="rate">4.7</span>
                         <span class="icon-rating">
                             <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
@@ -156,7 +180,7 @@
 
             <!-- 3. Jonha Falls -->
             <div class="result-card-waterfalls">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-3.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-3.html';" src="/GRAPHICS/3.1.webp" alt="Jonha Falls, Ranchi">
                     <h2>Jonha Falls</h2>
                     <p class="description">Also known as Gautamdhara Falls, ideal picnic spot surrounded by forests and caves.</p>
@@ -169,7 +193,7 @@
                     </div>
                     <a class="det-btn" href="javascript:void(0)" onclick="openDetails('ind-page-3.html')">View Details</a>
                     <p class="location-rating">
-                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> <a href="https://www.google.com/maps/place/Jonha+Falls/@23.3423069,85.6076306,17z/data=!3m1!4b1!4m6!3m5!1s0x39f45588d35ee645:0x3293be91dcc1eb17!8m2!3d23.3423069!4d85.6102055!16zL20vMDNfZDg4?entry=ttu&g_ep=EgoyMDI1MDkyMS4wIKXMDSoASAFQAw%3D%3D">Location: Near Ranchi</a></span>
+                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon>Location: Near Ranchi</span>
                         <span class="rate">4.5</span>
                         <span class="icon-rating">
                             <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
@@ -181,7 +205,7 @@
 
             <!-- 4. Hirni Falls -->
             <div class="result-card-waterfalls">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-4.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-4.html';" src="/GRAPHICS/4.1.webp" alt="Hirni Falls, Ranchi">
                     <h2>Hirni Falls</h2>
                     <p class="description">Picturesque waterfall in dense forest, known for wildlife and serene surroundings.</p>
@@ -194,7 +218,7 @@
                     </div>
                     <a class="det-btn" href="javascript:void(0)" onclick="openDetails('ind-page-4.html')">View Details</a>
                     <p class="location-rating">
-                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> <a href="https://www.google.com/maps/place/Hirni+Water+Falls/@22.8076278,85.3619456,17z/data=!3m1!4b1!4m6!3m5!1s0x39f56ecfb0f6dc9f:0xe165e1122a26a00e!8m2!3d22.8076278!4d85.3645205!16s%2Fm%2F0bwgjbv?entry=ttu&g_ep=EgoyMDI1MDkyMS4wIKXMDSoASAFQAw%3D%3D">Location: Ranchi</a></span>
+                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Ranchi</span>
                         <span class="rate">4.6</span>
                         <span class="icon-rating">
                             <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
@@ -206,7 +230,7 @@
 
             <!-- 5. Patratu Valley -->
             <div class="result-card-mountains">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-5.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-5.html';" src="/GRAPHICS/5.1.webp" alt="Patratu Valley, Ranchi">
                     <h2>Patratu Valley</h2>
                     <p class="description">Curvy roads, lush greenery, and lakes make this valley a biker’s paradise.</p>
@@ -219,7 +243,7 @@
                     </div>
                     <a class="det-btn" href="javascript:void(0)" onclick="openDetails('ind-page-5.html')">View Details</a>
                     <p class="location-rating">
-                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> <a href="https://www.google.com/maps/place/Patratu+Valley/@23.5951836,85.2606001,14z/data=!4m10!1m2!2m1!1spatratu+valley!3m6!1s0x39f4e9e038cc218f:0xb7989b07498325f5!8m2!3d23.5748529!4d85.2740315!15sCg5wYXRyYXR1IHZhbGxleVoQIg5wYXRyYXR1IHZhbGxleZIBEnRvdXJpc3RfYXR0cmFjdGlvbqoBRQoNL2cvMTFjNTl2OXh5XxABMh4QASIapMKHymBZx4wAucAeVU_xtVYtE9ambAYGt50yEhACIg5wYXRyYXR1IHZhbGxleeABAA!16s%2Fg%2F11c59v9xy_?entry=ttu&g_ep=EgoyMDI1MDkyMS4wIKXMDSoASAFQAw%3D%3D">Location: Near Ranchi</a></span>
+                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon>Location: Near Ranchi</span>
                         <span class="rate">4.8</span>
                         <span class="icon-rating">
                             <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
@@ -231,7 +255,7 @@
 
             <!-- 6. Betla National Park -->
             <div class="result-card-parks">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-6.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-6.html';" src="/GRAPHICS/6.1.webp" alt="Betla National Park, Latehar">
                     <h2>Betla National Park</h2>
                     <p class="description">A famous tiger reserve with elephants, deer, and forts inside the jungle.</p>
@@ -256,7 +280,7 @@
 
             <!-- 7. Netarhat -->
             <div class="result-card-mountains">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-7.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-7.html';" src="/GRAPHICS/7.1.webp" alt="Netarhat, Latehar">
                     <h2>Netarhat</h2>
                     <p class="description">The Queen of Chotanagpur, popular for sunrise and sunset points.</p>
@@ -281,7 +305,7 @@
 
             <!-- 8. Parasnath Hills -->
             <div class="result-card-mountains">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-8.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-8.html';" src="/GRAPHICS/8.1.webp" alt="Parasnath Hills, Giridih">
                     <h2>Parasnath Hills</h2>
                     <p class="description">Most sacred Jain pilgrimage site, highest peak of Jharkhand.</p>
@@ -306,7 +330,7 @@
 
             <!-- 9. Deoghar -->
             <div class="result-card-temples">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-9.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-9.html';" src="/GRAPHICS/deonagar-baidyanath.webp" alt="Baidyanath Dham, Deoghar">
                     <h2>Deoghar</h2>
                     <p class="description">Home to Baidyanath Jyotirlinga temple, one of 12 Jyotirlingas in India.</p>
@@ -331,7 +355,7 @@
 
             <!-- 10. Rajrappa Temple -->
             <div class="result-card-temples">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-10.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-10.html';" src="/GRAPHICS/10.1.webp" alt="Rajrappa Temple, Ramgarh">
                     <h2>Rajrappa Temple</h2>
                     <p class="description">Dedicated to Goddess Chhinnamasta, situated at confluence of rivers.</p>
@@ -356,7 +380,7 @@
 
             <!-- 11. Hazaribagh National Park -->
             <div class="result-card-parks">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-11.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-11.html';" src="/GRAPHICS/11.1.webp" alt="Hazaribagh National Park">
                     <h2>Hazaribagh National Park</h2>
                     <p class="description">Wildlife sanctuary with tigers, leopards, and scenic plateaus.</p>
@@ -381,7 +405,7 @@
 
             <!-- 12. Tagore Hill -->
             <div class="result-card-mountains">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-12.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-12.html';" src="/GRAPHICS/12.1.webp" alt="Tagore Hill, Ranchi">
                     <h2>Tagore Hill</h2>
                     <p class="description">Historical hill associated with Rabindranath Tagore, offers panoramic city views.</p>
@@ -406,7 +430,7 @@
 
             <!-- 13. Panchghagh Falls -->
             <div class="result-card-waterfalls">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-13.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-13.html';" src="/GRAPHICS/13.1.webp" alt="Panchghagh Falls, Khunti">
                     <h2>Panchghagh Falls</h2>
                     <p class="description">Five streams of water merging into one, perfect weekend escape.</p>
@@ -431,7 +455,7 @@
 
             <!-- 14. Ranchi Lake -->
             <div class="result-card-waterfalls">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-14.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-14.html';" src="/GRAPHICS/14.1.webp" alt="Ranchi Lake, Ranchi">
                     <h2>Ranchi Lake</h2>
                     <p class="description">Artificial lake offering boating and peaceful environment in city center.</p>
@@ -456,7 +480,7 @@
 
             <!-- 15. Maithon Dam -->
             <div class="result-card-waterfalls">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-15.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-15.html';" src="/GRAPHICS/15.1.webp" alt="Maithon Dam, Dhanbad">
                     <h2>Maithon Dam</h2>
                     <p class="description">Large dam on Barakar River, known for boating and scenic beauty.</p>
@@ -481,7 +505,7 @@
 
             <!-- 16. Topchanchi Lake -->
             <div class="result-card-waterfalls">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-16.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-16.html';" src="/GRAPHICS/16.1.webp" alt="Topchanchi Lake, Dhanbad">
                     <h2>Topchanchi Lake</h2>
                     <p class="description">Artificial lake surrounded by forests, famous picnic spot in Dhanbad.</p>
@@ -506,7 +530,7 @@
 
             <!-- 17. Shikharji -->
             <div class="result-card-temples">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-17.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-17.html';" src="/GRAPHICS/17.1.webp" alt="Shikharji, Parasnath Hills">
                     <h2>Shikharji</h2>
                     <p class="description">Important Jain pilgrimage, with temples atop Parasnath Hills.</p>
@@ -531,7 +555,7 @@
 
             <!-- 18. Maluti Temples -->
             <div class="result-card-temples">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-18.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-18.html';" src="/GRAPHICS/18.1.webp" alt="Maluti Temples, Dumka">
                     <h2>Maluti Temples</h2>
                     <p class="description">Cluster of 72 historical temples built in terracotta style, showcasing ancient architecture and culture.</p>
@@ -556,7 +580,7 @@
 
             <!-- 19. Jagannath Temple Ranchi -->
             <div class="result-card-temples">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-19.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-19.html';" src="/GRAPHICS/19.1.webp" alt="Jagannath Temple, Ranchi">
                     <h2>Jagannath Temple Ranchi</h2>
                     <p class="description">A 17th-century temple similar to Puri's Jagannath, situated atop a hill.</p>
@@ -581,7 +605,7 @@
 
             <!-- 20. Palamu Fort -->
             <div class="result-card-temples">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
+                <div class="result-card" onclick="window.location.href='/HTML/ind-page-20.html';" >
                     <img onclick="window.location.href='/HTML/ind-page-20.html';" src="/GRAPHICS/20.1.webp" alt="Palamu Fort, Latehar">
                     <h2>Palamu Fort</h2>
                     <p class="description">Historic ruined fort inside Betla National Park, known for Mughal-era structures.</p>

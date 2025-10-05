@@ -10,7 +10,7 @@ body::-webkit-scrollbar {
 }
 
 body::-webkit-scrollbar-thumb {
-    background: linear-gradient(black, yellow, black);
+    background: linear-gradient(black, rgb(76, 87, 235), black);
     border-radius: 10px;
     width: 10px;
 }
@@ -45,7 +45,7 @@ header {
     left: 0;
 }
 
-header .nav .nav-panel a:before{
+header .nav .nav-a:before{
     z-index: 1000;
     content: '';
     position: absolute;
@@ -57,7 +57,7 @@ header .nav .nav-panel a:before{
     transition: 0.4s ease;
 }
 
-header .nav .nav-panel a:hover:before{
+header .nav .nav-a:hover:before{
     background: white;
     width: 100%;
 }
@@ -70,6 +70,7 @@ header .expo {
     font-weight: 500;
     text-decoration: none;
     font-family: Calibri-Body;
+    transition: all 0.3s ease;
 }
 header .nav {
     position: relative;
@@ -77,12 +78,11 @@ header .nav {
 
 .expo:hover {
     transform: scale(1.2);
-    transition: ease-out 0.3s;
 }
 
 /* Nav-panel css */
 
-header .nav .nav-panel a{
+header .nav .nav-a{
     position: relative;
     color: white;
     font-size: 1.1em;
@@ -90,6 +90,80 @@ header .nav .nav-panel a{
     text-decoration: none;
     margin-left: 50px;
     transition: 0.3s ease;
+}
+
+.nav-items ion-icon {
+    position: relative;
+    font-size: 30px;
+    top: 10px;
+    right: 7px;
+}
+
+.nav-items :nth-child(4) {
+    color: red;
+}
+
+.nav-items :nth-child(3) {
+    color: rgb(34, 0, 255);
+}
+
+#Linkdin {
+    color: indigo;
+}
+
+.nav-items h3 {
+    position: relative;
+    left: 40px;
+    top: 15px;
+    margin-bottom: 10px;
+    width: 300px;
+}
+
+.nav-items h3:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Community box is here vvvvvvv */
+
+.nav-items {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-items a {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  font-size: 1.05em;
+  margin-left: 40px;
+  position: relative;
+}
+
+.hover-box {
+  position: absolute;
+  top: 200%;
+  margin-top: 10px;
+  right: -15px;
+  width: 300px;
+  height: 440px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 999;
+  overflow-y: none;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+.hover-box.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 /* Animation of header while scrolling down */
@@ -106,25 +180,8 @@ header.sticky .expo {
     color: black;
 }
 
-header.sticky .nav-panel a{
+header.sticky .nav-a{
     color: black;
-}
-
-/* Animation of line below the nav-items */
-
-header.sticky .nav .nav-panel a:hover::before {
-    content: '';
-    position: absolute;
-    background: black;
-    width: 0%;
-    height: 2.5px;
-    bottom: -6px;
-    left: 0;
-    transition: 0.4s ease;
-}
-
-header.sticky .nav .nav-panel a:hover:before{
-    width: 100%;
 }
 
 section video {
@@ -212,7 +269,7 @@ section video {
 .search-box .search_btn {
     font-size: 25px;
     width: 45px;
-    background: black;
+    background: linear-gradient(135deg, #4F46E5, #3B82F6);
     color: white;
     border: none;
     outline: none;
@@ -224,7 +281,7 @@ section video {
 
 .search-box .search_btn:hover{
     color: black;
-    background: gray;
+    background: linear-gradient(235deg, #4F46E5, #3B82F6);
 }
 
 .top-places {
@@ -309,7 +366,7 @@ section video {
 
 .btn-place a {
     text-decoration: none;
-    background: black;
+    background: linear-gradient(135deg, #2563EB, #06B6D4);
     color: #fffefe;
     border-radius: 8px;
     padding: 11px 20px;
@@ -319,7 +376,7 @@ section video {
 
 .btn-place a:hover {
     text-decoration: none;
-    background: gray;
+    background: linear-gradient(235deg, #2563EB, #06B6D4);
     color: black;
 }
 
@@ -540,7 +597,7 @@ section video {
     z-index: 10000;
     position: fixed;
     top: 0;
-    height: 750px;
+    height: 100%;
     width: 100%;
     background: rgba(0, 0, 0, 0.5);
     transform: scale(1);
@@ -707,7 +764,7 @@ section video {
     height: 100px;
     width: 15%;
     color: white;
-    background: black;
+    background: linear-gradient(135deg, #4F46E5, #3B82F6);
     border-radius: 10px;
     padding-top: 13px;
     padding-left: 13px;
@@ -717,19 +774,15 @@ section video {
 
 .det-btn:hover {
     color: black;
-    background: gray;
+    background: linear-gradient(235deg, #4F46E5, #5a93ed);
 }
 
 .location a {
     text-decoration: none;
     color: black;
+    cursor: default;
 }
 
-.location a:hover {
-    color: blue;
-    text-decoration: underline;
-    background: transparent;
-}
 
 .result-card .description {
     position: relative;
@@ -824,12 +877,14 @@ section video {
     transform: scale(1.1) ;
 }
 
+/* AI Agent */
+
 #chat-icon {
     z-index: 1000;
     position: fixed;
     bottom: 20px;
     right: 20px;
-    background: #0063cd;
+    background: linear-gradient(135deg, #4F46E5, #699df0);
     color: white;
     border-radius: 50%;
     justify-content: center;
@@ -841,8 +896,8 @@ section video {
 }
 
 #chat-icon:hover {
-    background: grey;
     color: black;
+    background: linear-gradient(235deg, #4F46E5, #699df0);
 }
 
 #chat-box {
@@ -852,21 +907,22 @@ section video {
     bottom: 100px;
     right: 40px;
     width: 400px;
-    height: 500px;
+    height: 540px;
     background: white;
-    border-radius: 20px 20px 0px 20px;
+    border-radius: 8px 8px 0px 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.3);
     flex-direction: column;
     overflow: hidden;
+    transition: all 0.3s ease;
 }
 
 #chat-header {
-    background: #000000;
-    color: white;
+    background: linear-gradient(135deg, #4F46E5, #699df0);
+    color: rgb(255, 255, 255);
     padding: 25px;
     font-weight: bold;
-    border-radius: 20px 20px 0 0;
-    font-size: 20px;
+    border-radius: 8px 8px 0 0;
+    font-size: 18px;
 }
 
 #chat-messages {
@@ -874,7 +930,17 @@ section video {
     height: 300px;
     overflow-y: auto;
     font-size: 14px;
-    background: url(/GRAPHICS/chat-bg.webp);
+}
+
+#chat-messages::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/GRAPHICS/waterfall.webp") no-repeat center center;
+  background-size: cover;
+  filter: blur(2px); /* blur the background */
+  z-index: -1;       /* keep it behind messages */
+  top: 50px;
 }
 
 #chat-input {
@@ -882,7 +948,7 @@ section video {
     height: 62px;
     padding: 5px;
     border: none;
-    border-bottom-left-radius: 20px;
+    border-bottom-left-radius: 10px;
     justify-content: center;
     resize: none;
     overflow: auto;
@@ -895,7 +961,7 @@ section video {
     width: 15%;
     height: 60px;
     padding: 5px;
-    background: #000000;
+    background: linear-gradient(135deg, #4F46E5, #699df0);
     color: white;
     border: none;
     font-size: 23px;
@@ -903,7 +969,7 @@ section video {
 }
 
 #send-btn:hover {
-    background: gray;
+    background: linear-gradient(235deg, #4F46E5, #699df0);
 }
 
 #chat-close {
@@ -911,13 +977,12 @@ section video {
     font-size: 40px;
     top: 0px;
     right: 0px;
-    background: white;
+    background: transparent;
     color: black;
     border-top-right-radius: 10px;
     border-bottom-left-radius: 10px;
     cursor: pointer;
     padding: 1px 11px;
-    border: 1px solid black;
 }
 
 #chat-messages {
@@ -936,15 +1001,16 @@ section video {
     padding: -3px 2px;
     border-top: 1px solid #ddd;
     background: #f9f9f9;
-    border-radius: 0 0 20px 20px; /* 🔹 match the chat-box curve */
+    border-radius: 0 0 20px 20px; 
 }
 
 .user-msg {
   align-self: flex-end;
-  background-color: #00e3df; 
+  background: linear-gradient(135deg, #4ecff2, #3737f2);
   color: white;
   padding: 10px 20px;
   border-radius: 12px 12px 0 12px;
+  border: 1px solid indigo;
   max-width: 70%;
   word-wrap: break-word;
   font-size: 14px;
@@ -953,9 +1019,10 @@ section video {
 
 .ai-msg {
   align-self: flex-start;
-  background-color: #007bff; 
-  color: white;
+  background: linear-gradient(235deg, #0239af, #06B6D4); 
+  color: rgb(255, 255, 255);
   padding: 10px 20px;
+  border: solid indigo 1px;
   border-radius: 12px 12px 12px 0;
   max-width: 70%;
   word-wrap: break-word;
@@ -997,4 +1064,64 @@ section video {
 @keyframes bounce {
   0%, 80%, 100% { transform: scale(0.6); opacity: 0.6; }
   40% { transform: scale(1); opacity: 1; }
+}
+
+#welcome-page {
+    position: absolute;
+    width: 400px; 
+    left: 0;
+    top: 70px;
+    height: 410px;
+    list-style-type: none;
+    background: rgba(136, 243, 255, 0.5);
+    backdrop-filter: blur(30px);
+}
+
+.faqs {
+    list-style-type: none;
+}
+
+#welcome-page h2 {
+    position: relative;
+    left: px;
+    top: 30px;
+    font-size: 38px;
+    text-align: center;
+}
+
+#welcome-page span {
+    color: rgb(0, 88, 139);
+}
+
+#welcome-page p {
+    position: relative;
+    left: 5px;
+    top: 35px;
+    text-align: center;
+    font-size: 19px;
+}
+
+.faqs {
+    position: relative;
+    left: 110px;
+    font-size: 18px;
+    top: 70px;
+}
+
+.faqs li {
+    font-size: 15px;
+    position: relative;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #2563EB, #06B6D4);
+    border: 1px solid rgb(255, 255, 255);
+    border-radius: 5px;
+    padding: 5px 5px;
+    width: 280px;
+    left: -50px;
+    top: -20px;
+    color: white;
+}
+
+.faqs li:hover {
+    background: linear-gradient(235deg, #2563EB, #06B6D4);
 }

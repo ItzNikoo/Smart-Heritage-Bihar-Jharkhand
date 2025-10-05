@@ -22,16 +22,40 @@
                         <span class="dot"></span>
                     </div>
                 </div>
-            </div>
+
     <div class="explore-home">
        <header>
             <a href="https://cbseit.in/cbse/2024/skillexpo/index" class="expo">Smart Heritage Explorer</a>
             <div class="nav">
                 <div class="nav-panel">
-                        <a href="/HTML/index.html">Home</a>
-                        <a href="/HTML/combined.html">Explore</a>
-                        <a href="/HTML/contact.html">Contact</a>
+                <a class="nav-a" href="/HTML/index.html" target="_blank">Home</a>
+                <a class="nav-a" href="/HTML/combined.html">Explore</a>
+                <a class="nav-a" href="https://www.irctctourism.com/" target="_blank">Bookings</a>
+                <a class="nav-a" href="https://www.dpsgaya.com/about-us.php#:~:text=Delhi%20Public%20School%20Gaya%20is,%2C%20Jurists%2C%20Engineers%20and%20Administrators." target="_blank">About Us</a>
+                <span class="nav-items">
+                <a class="nav-a" href="#" id="community-link">Community</a>
+                <div class="hover-box" id="community-box">
+                    <a href="https://www.dpsgaya.com/" target="_blank">
+                        <h3><ion-icon name="earth" color:></ion-icon>Website</h3>
+                    </a>
+                    <a href="mailto:info@dpsgaya.com">
+                        <h3><ion-icon name="mail"></ion-icon>info@dpsgaya.com</h3>
+                    </a>
+                    <a href="https://www.facebook.com/delhiPublicSchoolGaya/" target="_blank">
+                        <h3><ion-icon name="logo-facebook"></ion-icon>Facebook</h3>
+                    </a>
+                    <a href="https://www.youtube.com/@dps_gaya" target="_blank">
+                        <h3><ion-icon name="logo-youtube"></ion-icon>Youtube</h3>
+                    </a>
+                    <a href="tel:+918521092596">
+                        <h3><ion-icon name="call"></ion-icon>+91 8521092596</h3>
+                    </a>
+                    <a href="https://in.linkedin.com/company/delhi-public-school-gaya" target="_blank">
+                        <h3 id="Linkdin"><ion-icon name="logo-linkedin"></ion-icon>LinkedIn</h3>
+                    </a>
                 </div>
+                </span>
+            </div>
             </div>
         </header>
         <section>
@@ -51,31 +75,31 @@
             <h4>Places to travel</h4>
             <div class="cards-topplaces">
                 <div class="card">
-                    <h3>Heritage & Historical Sites</h3>
-                    <img src="/BIHAR/GRAPHICS/5.1.webp" alt="#">
+                    <h3>Ancient Heritage & Ruins</h3>
+                    <a href="#" onclick="filterPlaces('historical'); return false;"><img src="/BIHAR/GRAPHICS/12.1.webp" alt="#"></a>
                         <div class="btn-place">
                             <a href="#" onclick="filterPlaces('historical'); return false;">Explore Now</a>
                         </div>
                 </div>
                 <div class="card">
-                    <h3>Religious Destinations</h3>
-                    <img src="/BIHAR/GRAPHICS/b1.1.webp" alt="#">
+                    <h3>Sacred & Spiritual Sites</h3>
+                    <a href="#" onclick="filterPlaces('religious')" ><img src="/BIHAR/GRAPHICS/b1.1.webp" alt="#"></a>
                         <div class="btn-place">
                             <a href="#" onclick="filterPlaces('religious')" >Explore Now</a>
                         </div>
                 </div>
                 <div class="card">
-                    <h3>Cultural & Urban Attractions</h3>
-                    <img src="/BIHAR/GRAPHICS/7.1.webp" alt="#">
+                    <h3>Forts & Medieval Legacy</h3>
+                    <a href="#" onclick="filterPlaces('cultural')" ><img src="/BIHAR/GRAPHICS/7.1.webp" alt="#"></a>
                         <div class="btn-place">
                             <a href="#" onclick="filterPlaces('cultural')" >Explore Now</a>
                         </div>
                 </div>
                 <div class="card">
-                    <h3>Nature & Wildlife</h3>
-                    <img src="/BIHAR/GRAPHICS/14.1.webp" alt="">
+                    <h3>Nature & Adventure</h3>
+                    <a href="#" onclick="filterPlaces('natural')" ><img src="/BIHAR/GRAPHICS/14.1.webp" alt=""></a>
                         <div class="btn-place">
-                            <a href="#" onclick="filterPlaces('nature')" >Explore Now</a>
+                            <a href="#" onclick="filterPlaces('natural')" >Explore Now</a>
                         </div>
                 </div>
             </div>
@@ -94,7 +118,7 @@
         </div>
 
         <!-- Messages go here -->
-        <div id="chat-messages"></div>
+        <div id="chat-messages" class="hidden"></div>
 
         <div id="chat-input-area">
             <textarea id="chat-input" placeholder="Type a message..."></textarea>
@@ -107,8 +131,8 @@
 
             <!-- 1. Mahabodhi Temple -->
             <div class="result-card-religious">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-1.html';" src="/BIHAR/GRAPHICS/b1.1.webp" alt="Mahabodhi Temple, Bodh Gaya">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-1.html';" >
+                    <img src="/BIHAR/GRAPHICS/b1.1.webp" alt="Mahabodhi Temple, Bodh Gaya">
                     <h2>Mahabodhi Temple</h2>
                     <p class="description">Sacred Buddhist site where Lord Buddha attained enlightenment under the Bodhi tree in Bodh Gaya.</p>
                     <div class="features">
@@ -131,7 +155,7 @@
             </div>
 
             <!-- 2. Nalanda University Ruins -->
-            <div class="result-card-historical">
+            <div class="result-card-cultural">
                 <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-2.html';" >
                     <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-2.html';" src="/BIHAR/GRAPHICS/b2.1.webp" alt="Nalanda University Ruins, Nalanda">
                     <h2>Nalanda University Ruins</h2>
@@ -181,7 +205,7 @@
             </div>
 
             <!-- 4. Vikramshila University Ruins -->
-            <div class="result-card-historical">
+            <div class="result-card-cultural">
                 <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-4.html';" >
                     <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-4.html';" src="/BIHAR/GRAPHICS/4.1.webp" alt="Vikramshila University Ruins, Bhagalpur">
                     <h2>Vikramshila University Ruins</h2>
@@ -206,7 +230,7 @@
             </div>
 
             <!-- 5. Barabar Caves -->
-            <div class="result-card-historical">
+            <div class="result-card-natural">
                 <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-5.html';" >
                     <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-5.html';" src="/BIHAR/GRAPHICS/5.1.webp" alt="Barabar Caves, Jehanabad">
                     <h2>Barabar Caves</h2>
@@ -232,8 +256,8 @@
 
             <!-- 6. Takht Sri Patna Sahib -->
             <div class="result-card-religious">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-6.html';" src="/BIHAR/GRAPHICS/6.1.webp" alt="Takht Sri Patna Sahib, Patna">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-6.html';" >
+                    <img src="/BIHAR/GRAPHICS/6.1.webp" alt="Takht Sri Patna Sahib, Patna">
                     <h2>Takht Sri Patna Sahib</h2>
                     <p class="description">Sacred Sikh Gurudwara built at the birthplace of Guru Gobind Singh, tenth Guru of Sikhism.</p>
                     <div class="features">
@@ -257,8 +281,8 @@
 
             <!-- 7. Madhubani -->
             <div class="result-card-cultural">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-7.html';" src="/BIHAR/GRAPHICS/7.1.webp" alt="Madhubani, Bihar">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-7.html';" >
+                    <img src="/BIHAR/GRAPHICS/7.1.webp" alt="Madhubani, Bihar">
                     <h2>Madhubani</h2>
                     <p class="description">Cultural town famous worldwide for Mithila art and vibrant Madhubani paintings showcasing rural traditions.</p>
                     <div class="features">
@@ -282,8 +306,8 @@
 
             <!-- 8. Pawapuri -->
             <div class="result-card-religious">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-8.html';" src="/BIHAR/GRAPHICS/8.1.webp" alt="Pawapuri, Nalanda">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-8.html';" >
+                    <img src="/BIHAR/GRAPHICS/8.1.webp" alt="Pawapuri, Nalanda">
                     <h2>Pawapuri</h2>
                     <p class="description">Sacred Jain site where Lord Mahavira attained Nirvana, featuring Jal Mandir built in a serene lake.</p>
                     <div class="features">
@@ -307,8 +331,8 @@
 
             <!-- 9. Kumhrar -->
             <div class="result-card-historical">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-9.html';" src="/BIHAR/GRAPHICS/9.1.webp" alt="Kumhrar, Patna">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-9.html';" >
+                    <img src="/BIHAR/GRAPHICS/9.1.webp" alt="Kumhrar, Patna">
                     <h2>Kumhrar</h2>
                     <p class="description">Archaeological site in Patna with remains of Pataliputra, the grand capital of Mauryan Empire.</p>
                     <div class="features">
@@ -331,9 +355,9 @@
             </div>
 
             <!-- 10. Buxar Fort -->
-            <div class="result-card-historical">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-10.html';" src="/BIHAR/GRAPHICS/10.1.webp" alt="Buxar Fort, Buxar">
+            <div class="result-card-cultural">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-10.html';" >
+                    <img src="/BIHAR/GRAPHICS/10.1.webp" alt="Buxar Fort, Buxar">
                     <h2>Buxar Fort</h2>
                     <p class="description">Historic fort on the banks of the Ganga, associated with battles and legends from medieval Bihar.</p>
                     <div class="features">
@@ -356,9 +380,9 @@
             </div>
 
             <!-- 11. Rohtas Fort -->
-            <div class="result-card-historical">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-11.html';" src="/BIHAR/GRAPHICS/11.1.webp" alt="Rohtas Fort, Rohtasgarh">
+            <div class="result-card-cultural">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-11.html';" >
+                    <img src="/BIHAR/GRAPHICS/11.1.webp" alt="Rohtas Fort, Rohtasgarh">
                     <h2>Rohtas Fort</h2>
                     <p class="description">Massive hill fort known for strong defenses and grand gateways, built by Sher Shah Suri in medieval era.</p>
                     <div class="features">
@@ -382,8 +406,8 @@
 
             <!-- 12. Sher Shah Suri Tomb -->
             <div class="result-card-historical">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-12.html';" src="/BIHAR/GRAPHICS/12.1.webp" alt="Sher Shah Suri Tomb, Sasaram">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-12.html';" >
+                    <img src="/BIHAR/GRAPHICS/12.1.webp" alt="Sher Shah Suri Tomb, Sasaram">
                     <h2>Sher Shah Suri Tomb</h2>
                     <p class="description">Magnificent sandstone mausoleum built in memory of Sher Shah Suri, surrounded by a serene water tank.</p>
                     <div class="features">
@@ -404,18 +428,18 @@
                     </p>
                 </div>
             </div>
-
-            <!-- 13. Bhagalpur -->
-            <div class="result-card-cultural">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-13.html';" src="/BIHAR/GRAPHICS/13.1.webp" alt="Bhagalpur, Bihar">
-                    <h2>Bhagalpur</h2>
-                    <p class="description">Known as Silk City, Bhagalpur is famous for Tussar silk weaving, Vikramshila ruins, and natural beauty.</p>
+            
+            <!-- 13. Bhagalpur (Silk City) -->
+            <div class="result-card-historical">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-13.html';" >
+                    <img src="/BIHAR/GRAPHICS/13.1.webp" alt="Vikramshila Ruins, Bhagalpur">
+                    <h2>Bhagalpur (Silk City)</h2>
+                    <p class="description">Ancient Buddhist university site with archaeological remains reflecting education and culture of the 8th century.</p>
                     <div class="features">
                         <ul>
-                            <li>Silk Weaving</li>
-                            <li>Historic Ruins</li>
-                            <li>Cultural Trade</li>
+                            <li>Buddhist Heritage</li>
+                            <li>Archaeological Site</li>
+                            <li>Historic Learning Center</li>
                         </ul>
                     </div>
                     <a href="javascript:void(0)" onclick="openDetails('ind-page-b-13.html')">View Details</a>
@@ -431,199 +455,21 @@
             </div>
 
             <!-- 14. Valmiki National Park -->
-            <div class="result-card-nature">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-14.html';" src="/BIHAR/GRAPHICS/14.1.webp" alt="Valmiki National Park, West Champaran">
+            <div class="result-card-natural">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-14.html';" >
+                    <img src="/BIHAR/GRAPHICS/14.1.webp" alt="Nalanda University, Nalanda">
                     <h2>Valmiki National Park</h2>
-                    <p class="description">Only tiger reserve of Bihar, home to Bengal tigers, leopards, and diverse wildlife in lush Himalayan foothills.</p>
+                    <p class="description">Renowned ancient university and UNESCO World Heritage Site, center of learning from 5th to 12th century CE.</p>
                     <div class="features">
                         <ul>
-                            <li>Tiger Reserve</li>
-                            <li>Wildlife Safari</li>
-                            <li>Himalayan Foothills</li>
+                            <li>Historic University</li>
+                            <li>UNESCO Heritage</li>
+                            <li>Buddhist Learning Center</li>
                         </ul>
                     </div>
                     <a href="javascript:void(0)" onclick="openDetails('ind-page-b-14.html')">View Details</a>
                     <p class="location-rating">
-                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: West Champaran</span>
-                        <span class="rate">4.5</span>
-                        <span class="icon-rating">
-                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
-                            <ion-icon name="star"></ion-icon><ion-icon name="star-outline"></ion-icon>
-                        </span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- 15. Kanwar Lake Bird Sanctuary -->
-            <div class="result-card-nature">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-15.html';" src="/BIHAR/GRAPHICS/15.1.webp" alt="Kanwar Lake Bird Sanctuary, Begusarai">
-                    <h2>Kanwar Lake Bird Sanctuary</h2>
-                    <p class="description">Asia’s largest freshwater oxbow lake, attracting migratory birds and nature lovers for birdwatching and photography.</p>
-                    <div class="features">
-                        <ul>
-                            <li>Bird Sanctuary</li>
-                            <li>Freshwater Lake</li>
-                            <li>Nature Spot</li>
-                        </ul>
-                    </div>
-                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-15.html')">View Details</a>
-                    <p class="location-rating">
-                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Begusarai</span>
-                        <span class="rate">4.0</span>
-                        <span class="icon-rating">
-                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
-                            <ion-icon name="star-outline"></ion-icon><ion-icon name="star-outline"></ion-icon>
-                        </span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- 16. Kesaria Stupa -->
-            <div class="result-card-nature">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-16.html';" src="/BIHAR/GRAPHICS/16.1.webp" alt="Kesaria Stupa, East Champaran">
-                    <h2>Kesaria Stupa</h2>
-                    <p class="description">One of the tallest Buddhist stupas in the world, believed to be built during Mauryan era for Buddha.</p>
-                    <div class="features">
-                        <ul>
-                            <li>Buddhist Monument</li>
-                            <li>Archaeological Site</li>
-                            <li>Mauryan Heritage</li>
-                        </ul>
-                    </div>
-                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-16.html')">View Details</a>
-                    <p class="location-rating">
-                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: East Champaran</span>
-                        <span class="rate">4.4</span>
-                        <span class="icon-rating">
-                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
-                            <ion-icon name="star-half"></ion-icon><ion-icon name="star-outline"></ion-icon>
-                        </span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- 17. Maner Sharif -->
-            <div class="result-card-religious">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-17.html';" src="/BIHAR/GRAPHICS/17.1.webp" alt="Maner Sharif, Patna">
-                    <h2>Maner Sharif</h2>
-                    <p class="description">Famous Sufi shrine in Patna, dedicated to Hazrat Makhdoom Yahya Maneri, attracting devotees for centuries.</p>
-                    <div class="features">
-                        <ul>
-                            <li>Sufi Shrine</li>
-                            <li>Historic Mosque</li>
-                            <li>Spiritual Center</li>
-                        </ul>
-                    </div>
-                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-17.html')">View Details</a>
-                    <p class="location-rating">
-                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Patna</span>
-                        <span class="rate">4.2</span>
-                        <span class="icon-rating">
-                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
-                            <ion-icon name="star-outline"></ion-icon><ion-icon name="star-outline"></ion-icon>
-                        </span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- 18. Sita Kund -->
-            <div class="result-card-religious">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-18.html';" src="/BIHAR/GRAPHICS/18.1.webp" alt="Sita Kund, Sitamarhi">
-                    <h2>Sita Kund</h2>
-                    <p class="description">Religious site linked to Goddess Sita, believed to be her birthplace, attracting pilgrims during Ramnavami festival.</p>
-                    <div class="features">
-                        <ul>
-                            <li>Mythological Site</li>
-                            <li>Religious Pilgrimage</li>
-                            <li>Historic Faith</li>
-                        </ul>
-                    </div>
-                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-18.html')">View Details</a>
-                    <p class="location-rating">
-                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Sitamarhi</span>
-                        <span class="rate">4.1</span>
-                        <span class="icon-rating">
-                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
-                            <ion-icon name="star-outline"></ion-icon><ion-icon name="star-outline"></ion-icon>
-                        </span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- 19. Gandhi Setu -->
-            <div class="result-card-cultural">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-19.html';" src="/BIHAR/GRAPHICS/19.1.webp" alt="Gandhi Setu, Patna">
-                    <h2>Gandhi Setu</h2>
-                    <p class="description">One of the longest river bridges in India, connecting Patna with Hajipur across the Ganga River.</p>
-                    <div class="features">
-                        <ul>
-                            <li>Iconic Bridge</li>
-                            <li>Engineering Marvel</li>
-                            <li>Ganga Crossing</li>
-                        </ul>
-                    </div>
-                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-19.html')">View Details</a>
-                    <p class="location-rating">
-                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Patna–Hajipur</span>
-                        <span class="rate">4.0</span>
-                        <span class="icon-rating">
-                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
-                            <ion-icon name="star-outline"></ion-icon><ion-icon name="star-outline"></ion-icon>
-                        </span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- 20. Rajgir Hot Springs -->
-            <div class="result-card-religious">
-                <div class="result-card" onclick="window.location.href='/HTML/ind-page-1.html';" >
-                    <img onclick="window.location.href='/BIHAR/HTML/ind-page-b-20.html';" src="/BIHAR/GRAPHICS/20.1.webp" alt="Rajgir Hot Springs, Rajgir">
-                    <h2>Rajgir Hot Springs</h2>
-                    <p class="description">Natural hot water springs with spiritual significance, believed to have healing powers and linked with Buddhism.</p>
-                    <div class="features">
-                        <ul>
-                            <li>Thermal Springs</li>
-                            <li>Spiritual Bathing</li>
-                            <li>Buddhist Link</li>
-                        </ul>
-                    </div>
-                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-20.html')">View Details</a>
-                    <p class="location-rating">
-                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Rajgir</span>
-                        <span class="rate">4.3</span>
-                        <span class="icon-rating">
-                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
-                            <ion-icon name="star-half"></ion-icon><ion-icon name="star-outline"></ion-icon>
-                        </span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- 21. Dasarth Manjhi Road -->
-            <div class="result-card-historical">
-                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-21.html';">
-                    <img src="/BIHAR/GRAPHICS/21.1.webp" alt="Dashrath Manjhi Road, Gehlour Hills">
-                    <h2>Dashrath Manjhi Road</h2>
-                    <p class="description">A hand-carved mountain road in Gehlour Hills, Gaya, Bihar, built single-handedly by Dashrath Manjhi, also known as the "Mountain Man".</p>
-                    <div class="features">
-                        <ul>
-                            <li>Historical Landmark</li>
-                            <li>Symbol of Perseverance</li>
-                            <li>Tourist Attraction</li>
-                        </ul>
-                    </div>
-                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-21.html')">View Details</a>
-                    <p class="location-rating">
-                        <span class="location">
-                            <ion-icon class="icon-location" name="location"></ion-icon> 
-                            Location: <a href="https://www.google.com/maps/place/Gehlour,+Bihar/" target="_blank">Gehlour Hills, Gaya</a>
-                        </span>
+                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Nalanda</span>
                         <span class="rate">4.8</span>
                         <span class="icon-rating">
                             <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
@@ -633,6 +479,182 @@
                 </div>
             </div>
 
+            <!-- 15. Kanwar Lake Bird Sanctuary -->
+            <div class="result-card-natural">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-15.html';" >
+                    <img src="/BIHAR/GRAPHICS/15.1.webp" alt="Rajgir Hot Springs, Rajgir">
+                    <h2>Kanwar Lake Bird Sanctuary</h2>
+                    <p class="description">Kanwar Lake is Asia's largest freshwater oxbow lake and a designated Ramsar site of international importance.</p>
+                    <div class="features">
+                        <ul>
+                            <li>Birds</li>
+                            <li>Lake</li>
+                            <li>Nature</li>
+                        </ul>
+                    </div>
+                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-15.html')">View Details</a>
+                    <p class="location-rating">
+                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Rajgir</span>
+                        <span class="rate">4.4</span>
+                        <span class="icon-rating">
+                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
+                            <ion-icon name="star-outline"></ion-icon><ion-icon name="star-outline"></ion-icon>
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 16. Kesaria Stupa -->
+            <div class="result-card-natural">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-16.html';" >
+                    <img src="/BIHAR/GRAPHICS/16.1.webp" alt="Rajgir Ropeway, Rajgir">
+                    <h2>Kesaria Stupa</h2>
+                    <p class="description">Cable car ride offering panoramic views of Rajgir hills and the historic Vishwa Shanti Stupa.</p>
+                    <div class="features">
+                        <ul>
+                            <li>Adventure Activity</li>
+                            <li>Scenic Views</li>
+                            <li>Hilltop Access</li>
+                        </ul>
+                    </div>
+                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-16.html')">View Details</a>
+                    <p class="location-rating">
+                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Rajgir</span>
+                        <span class="rate">4.5</span>
+                        <span class="icon-rating">
+                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon><ion-icon name="star-outline"></ion-icon>
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 17. Maner Sharif -->
+            <div class="result-card-religious">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-17.html';" >
+                    <img src="/BIHAR/GRAPHICS/17.1.webp" alt="Pawapuri Jal Mandir, Nalanda">
+                    <h2>Maner Sharif</h2>
+                    <p class="description">Temple built in the middle of a lotus-filled pond, commemorating Lord Mahavira's nirvana.</p>
+                    <div class="features">
+                        <ul>
+                            <li>Jain Pilgrimage</li>
+                            <li>Water Temple</li>
+                            <li>Peaceful Ambience</li>
+                        </ul>
+                    </div>
+                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-17.html')">View Details</a>
+                    <p class="location-rating">
+                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Nalanda</span>
+                        <span class="rate">4.7</span>
+                        <span class="icon-rating">
+                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon><ion-icon name="star-half"></ion-icon>
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 18. Sita Kund -->
+            <div class="result-card-natural">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-18.html';" >
+                    <img src="/BIHAR/GRAPHICS/18.1.webp" alt="Bodh Gaya, Gaya">
+                    <h2>Sita Kund</h2>
+                    <p class="description">Sita Kund is a revered Hindu pilgrimage site located in Gaya, situated on the banks of Phalgu River, directly across from the Vishnupad Temple.</p>
+                    <div class="features">
+                        <ul>
+                            <li>Lake</li>
+                            <li>Historical</li>
+                            <li>Cultural</li>
+                        </ul>
+                    </div>
+                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-18.html')">View Details</a>
+                    <p class="location-rating">
+                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Gaya</span>
+                        <span class="rate">4.9</span>
+                        <span class="icon-rating">
+                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon><ion-icon name="star-half"></ion-icon>
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 19. Gandhi Setu -->
+            <div class="result-card-historical">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-19.html';" >
+                    <img src="/BIHAR/GRAPHICS/19.1.webp" alt="Barabar Caves, Jehanabad">
+                    <h2>Gandhi Setu</h2>
+                    <p class="description">The Mahatma Gandhi Setu, also known as the Ganga Setu, is a monumental bridge spanning the Ganges River in Bihar, India.</p>
+                    <div class="features">
+                        <ul>
+                            <li>River</li>
+                            <li>Architecture</li>
+                            <li>Historical Architecture</li>
+                        </ul>
+                    </div>
+                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-19.html')">View Details</a>
+                    <p class="location-rating">
+                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Jehanabad</span>
+                        <span class="rate">4.3</span>
+                        <span class="icon-rating">
+                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
+                            <ion-icon name="star-outline"></ion-icon><ion-icon name="star-outline"></ion-icon>
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 20. Rajgir Hot Springs -->
+            <div class="result-card-natural">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-20.html';" >
+                    <img src="/BIHAR/GRAPHICS/20.1.webp" alt="Rajgir Hot Springs, Rajgir">
+                    <h2>Rajgir Hot Springs</h2>
+                    <p class="description">Thermal springs with medicinal properties, located near Rajgir hills, attracting pilgrims and tourists alike.</p>
+                    <div class="features">
+                        <ul>
+                            <li>Thermal Springs</li>
+                            <li>Healing Waters</li>
+                            <li>Tourist Spot</li>
+                        </ul>
+                    </div>
+                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-20.html')">View Details</a>
+                    <p class="location-rating">
+                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Rajgir</span>
+                        <span class="rate">4.4</span>
+                        <span class="icon-rating">
+                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
+                            <ion-icon name="star-outline"></ion-icon><ion-icon name="star-outline"></ion-icon>
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 21. Manjhi Road -->
+            <div class="result-card-natural">
+                <div class="result-card" onclick="window.location.href='/BIHAR/HTML/ind-page-b-21.html';" >
+                    <img src="/BIHAR/GRAPHICS/21.1.webp" alt="Maner Sharif, Patna">
+                    <h2>Manjhi Road</h2>
+                    <p class="description">Famous Sufi shrine in Patna district, attracting devotees for its spiritual significance and heritage.</p>
+                    <div class="features">
+                        <ul>
+                            <li>Moutain</li>
+                            <li>Hand Carved</li>
+                            <li>Historical</li>
+                        </ul>
+                    </div>
+                    <a href="javascript:void(0)" onclick="openDetails('ind-page-b-21.html')">View Details</a>
+                    <p class="location-rating">
+                        <span class="location"><ion-icon class="icon-location" name="location"></ion-icon> Location: Patna</span>
+                        <span class="rate">4.6</span>
+                        <span class="icon-rating">
+                            <ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon><ion-icon name="star"></ion-icon>
+                            <ion-icon name="star"></ion-icon><ion-icon name="star-outline"></ion-icon>
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+        </div>
 
             <p id="noResults" style="display:none; ">
             <ion-icon name="alert-circle"></ion-icon>No results found
@@ -642,17 +664,17 @@
                 <source src="/GRAPHICS/bg-music2.mp3" type="audio/mpeg">
             </audio>
 
-        </div>
-
         <button id="backBtn"><ion-icon name="arrow-back-outline"></ion-icon></button>
 
-
+    </div>
+    
    <!-- This iframe is to show the preloader while refreshing -->
 
     <iframe class="visible-preloader" width="0" height="0" muted src="https://www.youtube.com/embed/h_SJmiVLM_g?si=Qm_llTClyOmDyKjy&mute=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
    <script src="/BIHAR/JS/app.js"></script>
    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+   <script src='https://cdn.jsdelivr.net/npm/marked@4.2.12/marked.min.js'></script>
    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </body>
-</html>
+</html>  

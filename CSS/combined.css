@@ -9,6 +9,18 @@
     left: 0;
 }
 
+.center-line {
+    z-index: 999;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 49%;                 /* middle of window */
+      width: 5px;                /* thickness */
+      background: rgb(255, 255, 255);         /* line color */
+      box-shadow: 0 0 20px black; /* shadow effect */
+      transform: translateX(-50%);
+    }
+
 .overlay-j:before {
     z-index: 3;
     content: '';
@@ -55,6 +67,7 @@
     padding: 10px 20px;
     backdrop-filter: blur(5px);
     top: -30px;
+    transition: all 0.4s ease;
 }
 
 .b-cont:hover {
@@ -96,6 +109,7 @@
     border-radius: 6px;
     cursor: pointer;
     display: block;
+    transition: all 0.4s ease;
 }
 
 .j-cont {
@@ -109,6 +123,7 @@
     border-radius: 6px;
     cursor: pointer;
     display: block;
+    transition: all 0.4s ease;
 }
 
 .j-cont:hover {
@@ -143,7 +158,7 @@
     z-index: 10000;
     position: fixed;
     top: 0;
-    height: 750px;
+    height: 100%;
     width: 100%;
     background: rgba(0, 0, 0, 0.5);
     transform: scale(1);
