@@ -962,7 +962,7 @@ section video {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/BIHAR/GRAPHICS/buddha.webp") no-repeat center center;
+  background: url("./GRAPHICS/buddha.webp") no-repeat center center;
   background-size: cover;
   filter: blur(2px); /* blur the background */
   z-index: -1;       /* keep it behind messages */
