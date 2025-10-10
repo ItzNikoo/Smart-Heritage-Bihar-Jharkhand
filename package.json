@@ -2,8 +2,37 @@
   "dependencies": {
     "@google/genai": "^1.21.0",
     "@google/generative-ai": "^0.24.1",
+    "body-parser": "^2.2.0",
+    "botbuilder": "^4.23.3",
     "dotenv": "^17.2.3",
     "dotnet": "^1.1.4",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "node-nlp": "^3.10.2",
+    "socket.io": "^4.8.1"
+  },
+  "name": "vs-codes",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ItzNikoo/Smart-Heritage-Bihar-Jharkhand.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ItzNikoo/Smart-Heritage-Bihar-Jharkhand/issues"
+  },
+  "homepage": "https://github.com/ItzNikoo/Smart-Heritage-Bihar-Jharkhand#readme",
+  "devDependencies": {
+    "textlint": "^15.2.2",
+    "textlint-filter-rule-node-types": "^1.1.0",
+    "textlint-plugin-html": "^1.0.1",
+    "textlint-rule-en-spell": "^1.2.4",
+    "textlint-rule-rousseau": "^1.4.8"
   }
 }

@@ -223,7 +223,7 @@ section video {
 .search-box {
     position: absolute;
     z-index: 999;
-    top: 38%;
+    top: 34%;
     left: 10%;
     width: 33%;
     height: 65px;
