@@ -2,7 +2,7 @@
 
 var loader = document.getElementById("preloader");
 
-window.addEventListener("load", function(){
+window.addEventListener("load", function () {
     loader.style.display = "none";
 });
 
@@ -23,15 +23,15 @@ const noResults = document.getElementById("noResults");
 const allWrappers = Array.from(resultsContainer.querySelectorAll("div[class^='result-card-']"));
 
 // ===== On page load =====
-window.onload = function() {
+window.onload = function () {
     const params = new URLSearchParams(window.location.search);
     const query = params.get("query");
 
     if (query) {
         document.getElementById("searchBox").value = query;
-        searchResults(); 
+        searchResults();
     } else {
-        
+
         document.getElementById("topPlaces").style.display = "block";
         document.querySelector(".search-results").style.display = "none";
         document.getElementById("noResults").style.display = "none";
@@ -62,7 +62,7 @@ function searchResults() {
     allWrappers.forEach(wrapper => {
         const cardText = wrapper.querySelector(".result-card h2").innerText.toLowerCase();
         if (cardText.includes(query)) {
-            wrapper.style.display = "flex"; 
+            wrapper.style.display = "flex";
             found = true;
         } else {
             wrapper.style.display = "none";
@@ -172,28 +172,89 @@ function openDetails(page) {
     window.location.href = `${page}?query=${encodeURIComponent(query)}`; // redirect with query
 }
 
+// Get the audio and button elements. 
 const audio = document.getElementById("bgMusic");
+const btn = document.getElementById('playMusic');
+// CRITICAL: Get the icon element
+const icon = document.getElementById('musicIcon');
 
-// Resume time if saved
-window.addEventListener("DOMContentLoaded", () => {
-const savedTime = localStorage.getItem("musicTime");
-if (savedTime) {
-    audio.currentTime = parseFloat(savedTime);
-}
-audio.play().catch(()=>{});
+// Define the icons
+const ICON_PLAY = 'musical-notes-outline'; // Show this icon when music is OFF/paused
+const ICON_PAUSE = 'volume-mute-outline'; // Show this icon when music is ON/playing
+
+// Helper function to set the icon based on the state
+const setIcon = (isPlaying) => {
+    if (icon) {
+        icon.name = isPlaying ? ICON_PAUSE : ICON_PLAY;
+    }
+};
+
+// Set the audio volume once
 audio.volume = 0.4;
+
+// --- A. LOGIC RUNS WHEN ANY PAGE LOADS ---
+window.addEventListener("DOMContentLoaded", () => {
+    const savedTime = localStorage.getItem("musicTime");
+    const musicShouldBePlaying = localStorage.getItem("musicState") === "true";
+
+    // 1. Always resume time if saved
+    if (savedTime) {
+        audio.currentTime = parseFloat(savedTime);
+    }
+
+    // 2. Check the user's state and attempt to play/pause
+    if (musicShouldBePlaying) {
+        // Music was ON: Try to play
+        audio.play()
+            .then(() => {
+                // Play successful: show the 'Mute' icon
+                setIcon(true);
+            })
+            .catch(() => {
+                // Play failed (browser blocked auto-play). Show the 'Play' icon.
+                setIcon(false);
+            });
+    } else {
+        // Music was OFF or state not set: ensure it is paused and show the 'Play' icon
+        audio.pause();
+        setIcon(false);
+    }
 });
 
-// Save time before leaving page
+// --- B. LOGIC RUNS WHEN LEAVING ANY PAGE ---
 window.addEventListener("beforeunload", () => {
-localStorage.setItem("musicTime", audio.currentTime);
+    localStorage.setItem("musicTime", audio.currentTime);
+    localStorage.setItem("musicState", !audio.paused);
 });
+
+// --- C. BUTTON TOGGLE LOGIC ---
+if (btn) {
+    btn.addEventListener('click', () => {
+        if (audio.paused) {
+            // It is paused, so play it
+            audio.play()
+                .then(() => {
+                    setIcon(true); // Switch to MUTE icon
+                    localStorage.setItem("musicState", "true");
+                })
+                .catch((err) => {
+                    console.error('Playback failed:', err);
+                    alert('Audio playback failed. User interaction is required.');
+                });
+        } else {
+            // It is playing, so pause it
+            audio.pause();
+            setIcon(false); // Switch to PLAY icon
+            localStorage.setItem("musicState", "false");
+        }
+    });
+}
 
 // AI AGENT --------------------------------------------------------------------------------------------------
 
 // Wait for the DOM to be fully loaded
 document.addEventListener("DOMContentLoaded", () => {
-    
+
     // Check if the Markdown parser is available (assuming it's loaded in explore.html)
     const isMarkedAvailable = typeof marked !== 'undefined';
     if (!isMarkedAvailable) {
@@ -231,17 +292,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const contentContainer = document.createElement('div');
         contentContainer.style.display = 'inline';
-        
+
         const senderBold = document.createElement('b');
         senderBold.textContent = `${sender}: `;
         contentContainer.appendChild(senderBold);
 
         if (type === 'ai-msg') {
-            contentContainer.innerHTML += messageContent; 
+            contentContainer.innerHTML += messageContent;
         } else {
             contentContainer.append(messageContent);
         }
-        
+
         msgDiv.appendChild(contentContainer);
         chatMessages.appendChild(msgDiv);
         chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -259,10 +320,10 @@ document.addEventListener("DOMContentLoaded", () => {
             contentSpan.style.whiteSpace = 'pre-wrap';
             const cursorSpan = document.createElement('span');
             cursorSpan.textContent = '|';
-            
+
             targetDiv.appendChild(contentSpan);
             targetDiv.appendChild(cursorSpan);
-            
+
             const interval = setInterval(() => {
                 if (charIndex < rawText.length) {
                     const char = rawText[charIndex];
@@ -270,7 +331,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     if (!controlChars.includes(char)) {
                         contentSpan.textContent += char;
-                    } 
+                    }
                     charIndex++;
                 } else {
                     clearInterval(interval);
@@ -312,15 +373,15 @@ document.addEventListener("DOMContentLoaded", () => {
         chatMessages.appendChild(typingMsgDiv);
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
-try {
-    const response = await fetch("https://smart-heritage-bihar-jharkhand-2.onrender.com/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            promptKey: "bihar",
-            customMessage: messageText
-        }),
-    });
+        try {
+            const response = await fetch("https://smart-heritage-bihar-jharkhand-2.onrender.com/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    promptKey: "bihar",
+                    customMessage: messageText
+                }),
+            });
 
             if (!response.ok) {
                 const errorBody = await response.json().catch(() => ({ error: 'Unknown server error' }));
@@ -330,16 +391,16 @@ try {
 
             const data = await response.json();
             const rawResponseText = data.reply;
-            
+
             await typeMessage(typingMsgDiv, rawResponseText);
-            
+
             let finalHtmlContent = rawResponseText;
             if (isMarkedAvailable && rawResponseText) {
                 finalHtmlContent = marked.parse(rawResponseText);
             }
 
-            typingMsgDiv.innerHTML = `<b>Saksham:</b> ${finalHtmlContent}`; 
-            
+            typingMsgDiv.innerHTML = `<b>Saksham:</b> ${finalHtmlContent}`;
+
         } catch (err) {
             typingMsgDiv.className = 'error-msg';
             typingMsgDiv.textContent = `Error: ${err.message || 'Could not connect to the server.'}`;
@@ -379,14 +440,14 @@ const box = document.getElementById("community-box");
 let timeout;
 
 function showBox() {
-  clearTimeout(timeout); // cancel any hide timer
-  box.classList.add("show");
+    clearTimeout(timeout); // cancel any hide timer
+    box.classList.add("show");
 }
 
 function hideBox() {
-  timeout = setTimeout(() => {
-    box.classList.remove("show");
-  }, 200); // 2.5 seconds delay
+    timeout = setTimeout(() => {
+        box.classList.remove("show");
+    }, 200); // 2.5 seconds delay
 }
 
 link.addEventListener("mouseenter", showBox);
