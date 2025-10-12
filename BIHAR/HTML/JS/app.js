@@ -173,80 +173,84 @@ function openDetails(page) {
 }
 
 
-// Get the audio and button elements. 
+// ===== BACKGROUND MUSIC CONTROLLER =====
+
+// Elements
 const audio = document.getElementById("bgMusic");
-const btn = document.getElementById('playMusic');
-const icon = document.getElementById('musicIcon');
+const btn = document.getElementById("playMusic");
+const icon = document.getElementById("musicIcon");
 
-// Define icons
-const ICON_PLAY = 'musical-notes-outline';
-const ICON_PAUSE = 'volume-mute-outline';
+// Icons
+const ICON_PLAY = "musical-notes-outline";
+const ICON_PAUSE = "volume-mute-outline";
 
+// Utility to set correct icon
 const setIcon = (isPlaying) => {
-    if (icon) icon.name = isPlaying ? ICON_PAUSE : ICON_PLAY;
+  if (icon) icon.name = isPlaying ? ICON_PAUSE : ICON_PLAY;
 };
 
-// Set the audio volume
+// Volume setup
 audio.volume = 0.4;
 
-// --- A. RUNS WHEN PAGE LOADS ---
+// Restore state
 window.addEventListener("DOMContentLoaded", () => {
-    const savedTime = localStorage.getItem("musicTime");
-    const musicShouldBePlaying = localStorage.getItem("musicState") === "true";
+  const savedTime = localStorage.getItem("musicTime");
+  const musicShouldPlay = localStorage.getItem("musicState") === "true";
 
-    if (savedTime) audio.currentTime = parseFloat(savedTime);
+  if (savedTime) audio.currentTime = parseFloat(savedTime);
 
-    if (musicShouldBePlaying) {
-        // Try to play (may fail if Chrome blocks autoplay)
-        audio.play()
-            .then(() => setIcon(true))
-            .catch(() => {
-                // Autoplay blocked — will resume on next user click
-                setIcon(true);
-                enableClickResume();
-            });
-    } else {
-        audio.pause();
-        setIcon(false);
-    }
+  if (musicShouldPlay) {
+    // Try to play automatically
+    audio.play()
+      .then(() => setIcon(true))
+      .catch(() => {
+        // Blocked by Chrome — wait for user gesture
+        setIcon(true);
+        waitForUserGesture();
+      });
+  } else {
+    setIcon(false);
+  }
 });
 
-// --- B. SAVE STATE WHEN LEAVING PAGE ---
+// Save on exit
 window.addEventListener("beforeunload", () => {
-    localStorage.setItem("musicTime", audio.currentTime);
-    localStorage.setItem("musicState", !audio.paused);
+  localStorage.setItem("musicTime", audio.currentTime);
+  localStorage.setItem("musicState", !audio.paused);
 });
 
-// --- C. BUTTON TOGGLE LOGIC ---
+// Toggle play/pause button
 if (btn) {
-    btn.addEventListener('click', () => {
-        if (audio.paused) {
-            audio.play()
-                .then(() => {
-                    setIcon(true);
-                    localStorage.setItem("musicState", "true");
-                })
-                .catch(() => alert('Tap anywhere once to allow sound.'));
-        } else {
-            audio.pause();
-            setIcon(false);
-            localStorage.setItem("musicState", "false");
-        }
-    });
+  btn.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play()
+        .then(() => {
+          setIcon(true);
+          localStorage.setItem("musicState", "true");
+        })
+        .catch(() => {
+          alert("Tap anywhere once to allow music playback 🎵");
+        });
+    } else {
+      audio.pause();
+      setIcon(false);
+      localStorage.setItem("musicState", "false");
+    }
+  });
 }
 
-// --- D. AUTO-RESUME AFTER FIRST USER INTERACTION ---
-function enableClickResume() {
-    const resumeHandler = () => {
-        const shouldPlay = localStorage.getItem("musicState") === "true";
-        if (shouldPlay && audio.paused) {
-            audio.play().then(() => {
-                setIcon(true);
-                document.removeEventListener("click", resumeHandler);
-            });
-        }
-    };
-    document.addEventListener("click", resumeHandler);
+// Wait for any user click if autoplay was blocked
+function waitForUserGesture() {
+  const resume = () => {
+    const shouldPlay = localStorage.getItem("musicState") === "true";
+    if (shouldPlay && audio.paused) {
+      audio.play().then(() => {
+        setIcon(true);
+        document.removeEventListener("click", resume);
+      });
+    }
+  };
+  document.addEventListener("click", resume);
 }
 
 // AI AGENT --------------------------------------------------------------------------------------------------
