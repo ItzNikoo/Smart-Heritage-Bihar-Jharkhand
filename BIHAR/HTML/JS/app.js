@@ -172,56 +172,46 @@ function openDetails(page) {
     window.location.href = `${page}?query=${encodeURIComponent(query)}`; // redirect with query
 }
 
+
 // Get the audio and button elements. 
 const audio = document.getElementById("bgMusic");
 const btn = document.getElementById('playMusic');
-// CRITICAL: Get the icon element
 const icon = document.getElementById('musicIcon');
 
-// Define the icons
-const ICON_PLAY = 'musical-notes-outline'; // Show this icon when music is OFF/paused
-const ICON_PAUSE = 'volume-mute-outline'; // Show this icon when music is ON/playing
+// Define icons
+const ICON_PLAY = 'musical-notes-outline';
+const ICON_PAUSE = 'volume-mute-outline';
 
-// Helper function to set the icon based on the state
 const setIcon = (isPlaying) => {
-    if (icon) {
-        icon.name = isPlaying ? ICON_PAUSE : ICON_PLAY;
-    }
+    if (icon) icon.name = isPlaying ? ICON_PAUSE : ICON_PLAY;
 };
 
-// Set the audio volume once
+// Set the audio volume
 audio.volume = 0.4;
 
-// --- A. LOGIC RUNS WHEN ANY PAGE LOADS ---
+// --- A. RUNS WHEN PAGE LOADS ---
 window.addEventListener("DOMContentLoaded", () => {
     const savedTime = localStorage.getItem("musicTime");
     const musicShouldBePlaying = localStorage.getItem("musicState") === "true";
 
-    // 1. Always resume time if saved
-    if (savedTime) {
-        audio.currentTime = parseFloat(savedTime);
-    }
+    if (savedTime) audio.currentTime = parseFloat(savedTime);
 
-    // 2. Check the user's state and attempt to play/pause
     if (musicShouldBePlaying) {
-        // Music was ON: Try to play
+        // Try to play (may fail if Chrome blocks autoplay)
         audio.play()
-            .then(() => {
-                // Play successful: show the 'Mute' icon
-                setIcon(true);
-            })
+            .then(() => setIcon(true))
             .catch(() => {
-                // Play failed (browser blocked auto-play). Show the 'Play' icon.
-                setIcon(false);
+                // Autoplay blocked — will resume on next user click
+                setIcon(true);
+                enableClickResume();
             });
     } else {
-        // Music was OFF or state not set: ensure it is paused and show the 'Play' icon
         audio.pause();
         setIcon(false);
     }
 });
 
-// --- B. LOGIC RUNS WHEN LEAVING ANY PAGE ---
+// --- B. SAVE STATE WHEN LEAVING PAGE ---
 window.addEventListener("beforeunload", () => {
     localStorage.setItem("musicTime", audio.currentTime);
     localStorage.setItem("musicState", !audio.paused);
@@ -231,23 +221,32 @@ window.addEventListener("beforeunload", () => {
 if (btn) {
     btn.addEventListener('click', () => {
         if (audio.paused) {
-            // It is paused, so play it
             audio.play()
                 .then(() => {
-                    setIcon(true); // Switch to MUTE icon
+                    setIcon(true);
                     localStorage.setItem("musicState", "true");
                 })
-                .catch((err) => {
-                    console.error('Playback failed:', err);
-                    alert('Audio playback failed. User interaction is required.');
-                });
+                .catch(() => alert('Tap anywhere once to allow sound.'));
         } else {
-            // It is playing, so pause it
             audio.pause();
-            setIcon(false); // Switch to PLAY icon
+            setIcon(false);
             localStorage.setItem("musicState", "false");
         }
     });
+}
+
+// --- D. AUTO-RESUME AFTER FIRST USER INTERACTION ---
+function enableClickResume() {
+    const resumeHandler = () => {
+        const shouldPlay = localStorage.getItem("musicState") === "true";
+        if (shouldPlay && audio.paused) {
+            audio.play().then(() => {
+                setIcon(true);
+                document.removeEventListener("click", resumeHandler);
+            });
+        }
+    };
+    document.addEventListener("click", resumeHandler);
 }
 
 // AI AGENT --------------------------------------------------------------------------------------------------
