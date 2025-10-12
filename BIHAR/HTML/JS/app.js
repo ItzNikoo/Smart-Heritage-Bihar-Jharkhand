@@ -308,7 +308,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const typingMsgDiv = document.createElement('div');
         typingMsgDiv.className = 'ai-msg';
-        typingMsgDiv.innerHTML = `<b>Nikhil:</b> <span class="typing-dots"><span></span><span></span><span></span></span>`;
+        typingMsgDiv.innerHTML = `<b>Saksham:</b> <span class="typing-dots"><span></span><span></span><span></span></span>`;
         chatMessages.appendChild(typingMsgDiv);
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
@@ -338,7 +338,7 @@ try {
                 finalHtmlContent = marked.parse(rawResponseText);
             }
 
-            typingMsgDiv.innerHTML = `<b>Nikhil:</b> ${finalHtmlContent}`; 
+            typingMsgDiv.innerHTML = `<b>Saksham:</b> ${finalHtmlContent}`; 
             
         } catch (err) {
             typingMsgDiv.className = 'error-msg';
