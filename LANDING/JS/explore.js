@@ -171,22 +171,24 @@ function openDetails(page) {
     window.location.href = `${page}?query=${encodeURIComponent(query)}`; // redirect with query
 }
 
-// Save before unload
-window.addEventListener("beforeunload", () => {
-  const audio = document.getElementById("bgMusic");
-  localStorage.setItem("musicTime", audio.currentTime);
-});
+// MUSIC PART --------------------------------------------------------------------------------------------------
 
-// Resume after load
+const audio = document.getElementById("bgMusic");
+
+// Resume time if saved
 window.addEventListener("DOMContentLoaded", () => {
-  const audio = document.getElementById("bgMusic");
-  const time = localStorage.getItem("musicTime");
-  if (time) audio.currentTime = time;
-  audio.play();
-  audio.volume = 0.4;
+const savedTime = localStorage.getItem("musicTime");
+if (savedTime) {
+    audio.currentTime = parseFloat(savedTime);
+}
+audio.play().catch(()=>{});
+audio.volume = 0.4;
 });
 
-// ai part ----------------------------------------------------------------------
+// Save time before leaving page
+window.addEventListener("beforeunload", () => {
+localStorage.setItem("musicTime", audio.currentTime);
+});
 
 // AI AGENT --------------------------------------------------------------------------------------------------
 
