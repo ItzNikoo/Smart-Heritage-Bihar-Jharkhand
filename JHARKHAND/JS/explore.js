@@ -311,15 +311,15 @@ document.addEventListener("DOMContentLoaded", () => {
         chatMessages.appendChild(typingMsgDiv);
         chatMessages.scrollTop = chatMessages.scrollHeight;
 
-        try {
-            const response = await fetch("http://localhost:3000/chat", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    promptKey: "jharkhand",
-                    customMessage: messageText
-                }),
-            });
+try {
+    const response = await fetch("https://smart-heritage-bihar-jharkhand-2.onrender.com/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            promptKey: "bihar",
+            customMessage: messageText
+        }),
+    });
 
             if (!response.ok) {
                 const errorBody = await response.json().catch(() => ({ error: 'Unknown server error' }));
