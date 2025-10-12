@@ -173,84 +173,82 @@ function openDetails(page) {
 }
 
 
-// ===== BACKGROUND MUSIC CONTROLLER =====
-
-// Elements
+// Get the audio and button elements. 
 const audio = document.getElementById("bgMusic");
-const btn = document.getElementById("playMusic");
-const icon = document.getElementById("musicIcon");
+const btn = document.getElementById('playMusic');
+// CRITICAL: Get the icon element
+const icon = document.getElementById('musicIcon');
 
-// Icons
-const ICON_PLAY = "musical-notes-outline";
-const ICON_PAUSE = "volume-mute-outline";
+// Define the icons
+const ICON_PLAY = 'musical-notes-outline'; // Show this icon when music is OFF/paused
+const ICON_PAUSE = 'volume-mute-outline'; // Show this icon when music is ON/playing
 
-// Utility to set correct icon
+// Helper function to set the icon based on the state
 const setIcon = (isPlaying) => {
-  if (icon) icon.name = isPlaying ? ICON_PAUSE : ICON_PLAY;
+    if (icon) {
+        icon.name = isPlaying ? ICON_PAUSE : ICON_PLAY;
+    }
 };
 
-// Volume setup
+// Set the audio volume once
 audio.volume = 0.4;
 
-// Restore state
+// --- A. LOGIC RUNS WHEN ANY PAGE LOADS ---
 window.addEventListener("DOMContentLoaded", () => {
-  const savedTime = localStorage.getItem("musicTime");
-  const musicShouldPlay = localStorage.getItem("musicState") === "true";
+    const savedTime = localStorage.getItem("musicTime");
+    const musicShouldBePlaying = localStorage.getItem("musicState") === "true";
 
-  if (savedTime) audio.currentTime = parseFloat(savedTime);
+    // 1. Always resume time if saved
+    if (savedTime) {
+        audio.currentTime = parseFloat(savedTime);
+    }
 
-  if (musicShouldPlay) {
-    // Try to play automatically
-    audio.play()
-      .then(() => setIcon(true))
-      .catch(() => {
-        // Blocked by Chrome — wait for user gesture
-        setIcon(true);
-        waitForUserGesture();
-      });
-  } else {
-    setIcon(false);
-  }
-});
-
-// Save on exit
-window.addEventListener("beforeunload", () => {
-  localStorage.setItem("musicTime", audio.currentTime);
-  localStorage.setItem("musicState", !audio.paused);
-});
-
-// Toggle play/pause button
-if (btn) {
-  btn.addEventListener("click", () => {
-    if (audio.paused) {
-      audio.play()
-        .then(() => {
-          setIcon(true);
-          localStorage.setItem("musicState", "true");
-        })
-        .catch(() => {
-          alert("Tap anywhere once to allow music playback 🎵");
-        });
+    // 2. Check the user's state and attempt to play/pause
+    if (musicShouldBePlaying) {
+        // Music was ON: Try to play
+        audio.play()
+            .then(() => {
+                // Play successful: show the 'Mute' icon
+                setIcon(true);
+            })
+            .catch(() => {
+                // Play failed (browser blocked auto-play). Show the 'Play' icon.
+                setIcon(false);
+            });
     } else {
-      audio.pause();
-      setIcon(false);
-      localStorage.setItem("musicState", "false");
+        // Music was OFF or state not set: ensure it is paused and show the 'Play' icon
+        audio.pause();
+        setIcon(false);
     }
-  });
-}
+});
 
-// Wait for any user click if autoplay was blocked
-function waitForUserGesture() {
-  const resume = () => {
-    const shouldPlay = localStorage.getItem("musicState") === "true";
-    if (shouldPlay && audio.paused) {
-      audio.play().then(() => {
-        setIcon(true);
-        document.removeEventListener("click", resume);
-      });
-    }
-  };
-  document.addEventListener("click", resume);
+// --- B. LOGIC RUNS WHEN LEAVING ANY PAGE ---
+window.addEventListener("beforeunload", () => {
+    localStorage.setItem("musicTime", audio.currentTime);
+    localStorage.setItem("musicState", !audio.paused);
+});
+
+// --- C. BUTTON TOGGLE LOGIC ---
+if (btn) {
+    btn.addEventListener('click', () => {
+        if (audio.paused) {
+            // It is paused, so play it
+            audio.play()
+                .then(() => {
+                    setIcon(true); // Switch to MUTE icon
+                    localStorage.setItem("musicState", "true");
+                })
+                .catch((err) => {
+                    console.error('Playback failed:', err);
+                    alert('Audio playback failed. User interaction is required.');
+                });
+        } else {
+            // It is playing, so pause it
+            audio.pause();
+            setIcon(false); // Switch to PLAY icon
+            localStorage.setItem("musicState", "false");
+        }
+    });
 }
 
 // AI AGENT --------------------------------------------------------------------------------------------------
