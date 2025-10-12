@@ -316,7 +316,7 @@ try {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-            promptKey: "bihar",
+            promptKey: "jharkhand",
             customMessage: messageText
         }),
     });

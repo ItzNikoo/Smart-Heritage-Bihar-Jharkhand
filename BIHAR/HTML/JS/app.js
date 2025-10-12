@@ -251,7 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // --- Function to simulate typing effect character-by-character ---
     const typeMessage = (targetDiv, rawText, speed = 15) => {
         return new Promise(resolve => {
-            const senderHtml = '<b>Nikhil: </b>';
+            const senderHtml = '<b>Saksham: </b>';
             targetDiv.innerHTML = senderHtml;
 
             let charIndex = 0;
