@@ -1,0 +1,437 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* body {
+    background-image: url(Beautiful_waterfall.webp);
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+} */
+
+header {
+    z-index: 999;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    transition: 0.5s ease;
+    background: rgba(255, 255, 255, 0.692);
+}
+
+/* .home:before {
+    z-index: 111;
+    content: '';
+    position: absolute;
+    background: rgba(3, 96, 251, 0.3);
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+} */
+
+/* CBSE_EXP logo */
+
+header .expo {
+    color: rgb(0, 0, 0);
+    font-size: 1.8em;
+    font-weight: 500;
+    text-decoration: none;
+    font-family: Calibri-Body;
+}
+header .nav {
+    position: relative;
+}
+
+/* Nav-panel css */
+
+header .nav .nav-a{
+    position: relative;
+    color: white;
+    font-size: 1.05em;
+    font-weight: 500;
+    text-decoration: none;
+    margin-left: 40px;
+    transition: 0.3s ease;
+}
+
+.expo:hover {
+    transform: scale(1.2);
+    transition: ease-out 0.3s;
+}
+
+/* Animation of line below the nav-items */
+
+header .nav .nav-panel a:before{
+    content: '';
+    position: absolute;
+    background: rgb(0, 0, 0);
+    width: 0%;
+    height: 2.5px;
+    bottom: -6px;
+    left: 0;
+    transition: 0.4s ease;
+}
+
+header .nav .nav-panel a:hover:before{
+    width: 100%;
+}
+
+.overlay_blury {
+    font-size: 50px;
+    z-index: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 728px;
+    width: 100%;
+    backdrop-filter: blur(2px);
+    background: rgba(240, 255, 255, 0.7);
+    border: 2px solid rgba(206, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.background-image {
+    width: 100%;
+    height: 725.9px;
+}
+
+.wrapper {
+    z-index: 1001;
+    position: absolute;
+    top: 130px;
+    left: 69%;
+    width: 400px;
+    height: 520px;
+    background: rgba(255, 255, 255, .6);
+    border: 2px solid rgba(255, 255, 255, .5);
+    border-radius: 5px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, .5);
+    display: flex;
+    backdrop-filter: blur(7px);
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: transform .5s ease, height .2s ease;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid black;
+    margin: 30px 0;
+}
+
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: 1em;
+    color: black;
+    font-weight: 500;
+    pointer-events: none;
+    transition: 0.4s;
+}
+
+.input-box input:focus~label,
+.input-box input:valid~label {
+    top: -5px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    color: black;
+    font-weight: 600;
+    padding: 0 35px 0 5px;
+}
+
+.input-box .icon {
+    position: absolute;
+    right: 8px;
+    font-size: 1.3em;
+    color: black;
+    line-height: 57px;
+}
+
+.form-box h2 {
+    font-size: 2em;
+    color: black;
+    text-align: center;
+}
+
+.btn {
+    width: 100%;
+    height: 45px;
+    background: black;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    color: white;
+    font-weight: 500;
+}
+
+.btn:hover {
+    background: gray;
+    color: #000;
+}
+
+.login-register {
+    font-size: 0.9em;
+    color: black;
+    text-align: center;
+    font-weight: 500;
+    margin: 25px 0 10px;
+}
+
+.login-register a{
+    text-decoration: none;
+    color: #000;
+    font-weight: 550;
+}
+
+.login-register a:hover{
+    text-decoration: underline;
+}
+
+.main-content {
+    z-index: 1000;
+    position: absolute;
+    top: 25%;
+    left: 80px;
+}
+
+.main-content h2 {
+    font-size: 35px;
+    top: 25%;
+    left: 80px;
+}
+
+.main-content p {
+    font-size: 20px;
+    top: 1;
+}
+
+.contact-email {
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 530;
+    position: absolute;
+    z-index: 1000;
+    top: 56%;
+    left: 10%;
+    color: #000;
+}
+
+.contact-email a{
+    text-decoration: none;
+    color: #000;
+}
+
+.contact-email a:hover {
+    color: blue;
+    text-decoration: underline;
+}
+
+.contact-phone {
+    font-size: 20px;
+    font-weight: 530;
+    position: absolute;
+    z-index: 1000;
+    top: 56%;
+    left: 35%;
+}
+
+.contact-phone a{
+    color: #000;
+    text-decoration: none;
+}
+
+.contact-phone a:hover {
+    text-decoration: underline;
+    color: blue;
+}
+
+.contact-web {
+    font-size: 20px;
+    font-weight: 530;
+    position: absolute;
+    z-index: 1000;
+    top: 74%;
+    left: 10%;
+}
+
+.contact-web a{
+    color: #000;
+    text-decoration: none;
+}
+
+.contact-web a:hover {
+    text-decoration: underline;
+    cursor: pointer;
+    color: blue;
+}
+
+.contact-location {
+    color: #000;
+    font-size: 20px;
+    text-emphasis: none;
+    font-weight: 530;
+    position: absolute;
+    z-index: 1000;
+    top: 74%;
+    left: 35%;
+}
+
+.contact-location a{
+    color: #000;
+    text-decoration: none;
+}
+
+.contact-location a:hover {
+    text-decoration: underline;
+    color: blue;
+}
+
+.icon2 {
+    position: relative;
+    top: 10px;
+    font-size: 35px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Loading Screeen animation from here vvvvv */
+
+.overlay_loader {
+    z-index: 10000;
+    position: fixed;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    transform: scale(1);
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay_loader img {
+    height: 500px;
+    width: 500px;
+    position: relative;
+    left: 35%;
+    top: 10%;
+}
+
+.loader {
+    justify-items: center;
+}
+
+/* CSS */
+.wa-typing {
+  --dot-color: #ffffff;     /* dot color */
+  --dot-size: 60px;          /* size of dots */
+  --dot-gap: 60px;           /* spacing between dots */
+  --duration: 1s;           /* animation cycle time */
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dot-gap);
+  padding: 6px 8px;
+  background: transparent;      /* WhatsApp green bubble */
+  border-radius: 16px;
+  position: absolute;
+  top: 78%;
+  left: 42%;
+}
+
+.wa-typing .dot {
+  width: var(--dot-size);
+  height: var(--dot-size);
+  background: var(--dot-color);
+  border-radius: 50%;
+  display: inline-block;
+  transform: scale(0.7);
+  opacity: 0.6;
+  animation: dot-pulse var(--duration) infinite ease-in-out;
+}
+
+/* stagger each dot */
+.wa-typing .dot:nth-child(2) { animation-delay: 0.2s; }
+.wa-typing .dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dot-pulse {
+  0%, 80%, 100% {
+    transform: scale(0.7);
+    opacity: 0.6;
+  }
+  40% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+
+
+.loader h3{
+    font-family: Calibri-Body;
+    top: 250px;
+    font-size: 120px;
+    position: relative;
+    width: auto;
+    height: 200px;
+    animation: load 1s linear infinite;
+    font-weight: 400;
+}
+
+.loader .sub-loader {
+    position: absolute;
+    font-size: 30px;
+    left: 40%;
+    top: 54%;
+}
+
+/* @keyframes load {
+    100% {
+        transform: rotate(360deg);
+    }
+} */
+
+.visible-preloader {
+    position: absolute;
+    top: 0;
+    transform: scale(0);
+}
+
+
+.credit {
+    z-index: 1000;
+    position: absolute;
+    bottom: 22px;
+    left: 30px;
+}
+
+.credit:hover {
+    transform: scale(1.3);
+    transition: ease 0.3s;
+}
